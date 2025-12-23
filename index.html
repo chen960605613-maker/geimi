@@ -1,0 +1,4027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>缺氧！！</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6aaf6a 0%, #4d8b4d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* 自定义可爱字体 */
+        @font-face {
+            font-family: 'QiaoMei';
+            src: url('https://fonts.googleapis.com/css2?family=Mali:wght@700&display=swap');
+            font-weight: bold;
+        }
+        
+        .cute-font {
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 登录界面样式 */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6aaf6a 0%, #4d8b4d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        .login-box h2 {
+            color: #2d5a2d;
+            margin-bottom: 30px;
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounceTitle 2s infinite alternate;
+        }
+        
+        @keyframes bounceTitle {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-5px) scale(1.05); }
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: #7cc67c;
+            outline: none;
+        }
+        
+        .save-status {
+            margin-top: 10px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        
+        .save-exists {
+            color: #ff6600;
+            font-weight: bold;
+        }
+        
+        .save-not-exists {
+            color: #2d5a2d;
+            font-weight: bold;
+        }
+        
+        .login-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .login-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .new-game-btn {
+            background: linear-gradient(to bottom, #66cc99, #339966);
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .load-game-btn {
+            background: linear-gradient(to bottom, #4da6ff, #0066cc);
+            color: white;
+        }
+        
+        .delete-save-btn {
+            background: linear-gradient(to bottom, #ff6b6b, #cc0000);
+            color: white;
+        }
+        
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .login-hint {
+            background: linear-gradient(to right, #e6f7ff, #cceeff);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        
+        .login-hint p {
+            color: #0066cc;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .login-hint ul {
+            padding-left: 20px;
+            color: #333;
+        }
+        
+        .login-hint li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .game-container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: visible; /* 改为visible以显示氧气泡泡 */
+            display: none;
+        }
+        
+        /* 游戏头部容器 - 重新设计 */
+        .game-header-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        /* 游戏标题 - 移入头部内部 */
+        .game-header-title {
+            width: 100%;
+            background: linear-gradient(to right, #ff9966, #ff6600);
+            color: white;
+            padding: 12px 0;
+            border-radius: 15px 15px 0 0;
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 0;
+            animation: bounceTitle 2s infinite alternate;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px; /* 减小内边距 */
+            background: linear-gradient(to right, #7cc67c, #5a9e5a);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 50;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* 减小间距 */
+            flex: 1;
+        }
+        
+        .oxygen-display {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(to bottom, #66ccff, #3399ff);
+            padding: 10px 15px; /* 减小内边距 */
+            border-radius: 12px;
+            min-width: 180px; /* 减小宽度 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            z-index: 51;
+            cursor: pointer; /* 添加点击效果 */
+            transition: transform 0.3s;
+        }
+        
+        .oxygen-display:hover {
+            transform: scale(1.02);
+        }
+        
+        .oxygen-display::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.1) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: oxygenFlow 2s linear infinite;
+        }
+        
+        @keyframes oxygenFlow {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+        
+        .oxygen-label {
+            font-size: 14px;
+            color: #0055aa;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .oxygen-value {
+            font-size: 28px; /* 减小字体 */
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .level-display {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(to bottom, #ffcc66, #ff9900);
+            padding: 10px 15px; /* 减小内边距 */
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            z-index: 51;
+            position: relative; /* 为成就菜单定位 */
+        }
+        
+        .level-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .level-label {
+            font-size: 14px;
+            color: #8a5a00;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: none; /* 隐藏"等级"文字 */
+        }
+        
+        /* 等级数字样式 - 重新设计 */
+        .level-value-container {
+            position: relative;
+            width: 60px; /* 减小尺寸 */
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer; /* 添加点击效果 */
+        }
+        
+        .level-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, #ffcc66, #ff9900);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        
+        .level-value {
+            font-size: 28px; /* 减小字体 */
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            position: relative;
+        }
+        
+        /* 成就菜单 */
+        .achievements-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 10px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            width: 400px;
+            max-height: 500px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .achievements-menu.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .achievements-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .achievements-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff9900;
+            font-family: 'Mali', cursive;
+        }
+        
+        .achievements-count {
+            background: #ff9900;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .achievement-item {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 12px;
+            border: 2px solid #eee;
+            transition: all 0.3s;
+            position: relative;
+            min-height: 80px;
+        }
+        
+        .achievement-item.unlocked {
+            border-color: #ffcc66;
+            background: linear-gradient(to bottom right, #fff9e6, #fff2cc);
+            box-shadow: 0 4px 8px rgba(255, 204, 102, 0.2);
+        }
+        
+        .achievement-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: #ff9900;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .achievement-item.unlocked .achievement-icon {
+            background: #ff6600;
+            animation: bounce 1s infinite;
+        }
+        
+        .achievement-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .achievement-desc {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .achievement-progress {
+            font-size: 11px;
+            color: #999;
+            font-style: italic;
+        }
+        
+        .achievement-reward {
+            font-size: 11px;
+            color: #ff6600;
+            font-weight: bold;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px; /* 减小间距 */
+            position: relative;
+            z-index: 200; /* 提高按钮层级 */
+        }
+        
+        /* 统一按钮高度 */
+        .btn {
+            padding: 8px 12px; /* 减小内边距 */
+            border: none;
+            border-radius: 10px;
+            font-size: 13px; /* 减小字体 */
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px; /* 减小图标间距 */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            position: relative;
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            z-index: 201; /* 确保按钮可点击 */
+            min-height: 40px; /* 统一最小高度 */
+            line-height: 1.2; /* 调整行高 */
+        }
+        
+        /* 按钮文字简写 */
+        .btn-water { min-width: 80px; }
+        .btn-fertilize { min-width: 90px; }
+        .btn-collect-all { min-width: 100px; }
+        .btn-stats { min-width: 80px; }
+        .btn-backpack { min-width: 90px; }
+        .btn-save { min-width: 70px; }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        
+        .btn-level-up {
+            background: linear-gradient(to bottom, #ff9966, #ff6600);
+            color: white;
+            padding: 6px 12px; /* 减小内边距 */
+            font-size: 12px; /* 减小字体 */
+            min-height: 36px; /* 稍微小一点 */
+        }
+        
+        .btn-water {
+            background: linear-gradient(to bottom, #4da6ff, #0066cc);
+            color: white;
+        }
+        
+        .btn-fertilize {
+            background: linear-gradient(to bottom, #ff9966, #ff6600);
+            color: white;
+        }
+        
+        .btn-collect-all {
+            background: linear-gradient(to bottom, #9966ff, #6600cc);
+            color: white;
+        }
+        
+        .btn-stats {
+            background: linear-gradient(to bottom, #9966ff, #6600cc);
+            color: white;
+        }
+        
+        .btn-backpack {
+            background: linear-gradient(to bottom, #66cc99, #339966);
+            color: white;
+        }
+        
+        .btn-save {
+            background: linear-gradient(to bottom, #66cccc, #339999);
+            color: white;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(to bottom, #ff4444, #cc0000);
+            color: white;
+            border-radius: 50%;
+            min-width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            z-index: 202;
+        }
+        
+        .farm-grid-container {
+            position: relative;
+            width: 100%;
+            min-height: 500px; /* 确保有足够的空间显示泡泡 */
+            margin-bottom: 30px;
+        }
+        
+        .farm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+            perspective: 1000px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .farm-plot {
+            aspect-ratio: 1;
+            background: linear-gradient(to bottom, #c19a6b, #8b5a2b);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .farm-plot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .farm-plot.locked {
+            background: linear-gradient(to bottom, #aaaaaa, #777777);
+            cursor: not-allowed;
+        }
+        
+        .farm-plot.locked:hover {
+            transform: none;
+        }
+        
+        .lock-icon {
+            font-size: 30px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* 树木样式 - 使用同一棵树形，通过颜色区分 */
+        .tree {
+            font-size: 40px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* 树木颜色样式 - 增加到10种 */
+        .tree-common { color: #2d5a2d; }
+        .tree-iron { color: #808080; }
+        .tree-silver { color: #c0c0c0; }
+        .tree-gold { color: #ffd700; }
+        .tree-diamond { color: #b9f2ff; }
+        .tree-emerald { color: #50c878; }
+        .tree-ruby { color: #e0115f; }
+        .tree-sapphire { color: #0f52ba; }
+        .tree-platinum { color: #e5e4e2; }
+        .tree-uranium { color: #00ff00; text-shadow: 0 0 10px #00ff00; }
+        
+        /* 树木挂件样式 */
+        .tree-ornament {
+            position: absolute;
+            z-index: 3;
+            font-size: 16px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+        }
+        
+        .tree-ornament.diamond { color: #b9f2ff; top: 10%; right: 15%; }
+        .tree-ornament.emerald { color: #50c878; top: 20%; left: 15%; }
+        .tree-ornament.ruby { color: #e0115f; bottom: 20%; right: 20%; }
+        .tree-ornament.sapphire { color: #0f52ba; bottom: 15%; left: 15%; }
+        .tree-ornament.crown { color: #ffd700; top: 5%; left: 50%; transform: translateX(-50%); }
+        .tree-ornament.atom { color: #00ff00; bottom: 10%; left: 50%; transform: translateX(-50%); }
+        
+        .tree-level {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* 升级按钮 - 在格子右上角，常显示 */
+        .upgrade-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: linear-gradient(to bottom, #ff9966, #ff6600);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+            display: block; /* 改为常显示 */
+            min-width: 50px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .upgrade-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        .upgrade-cost {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 3px 6px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .farm-plot:hover .upgrade-cost {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .farm-plot.empty .upgrade-cost {
+            display: none;
+        }
+        
+        .oxygen-animation {
+            position: absolute;
+            font-size: 20px;
+            color: #66ccff;
+            font-weight: bold;
+            z-index: 100;
+            pointer-events: none;
+            animation: oxygenFloat 2s ease-out forwards;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .upgrade-animation {
+            position: absolute;
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: bold;
+            z-index: 100;
+            pointer-events: none;
+            animation: upgradeBounce 1.5s ease-out forwards;
+        }
+        
+        /* 增益倒计时样式 */
+        .boost-status {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(to right, #e6f7ff, #cceeff);
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .boost-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .boost-label {
+            font-size: 14px;
+            color: #0066cc;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .boost-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .boost-timer {
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+            min-height: 14px;
+        }
+        
+        .boost-active {
+            color: #ff6600;
+        }
+        
+        /* 开发测试按钮容器 - 默认隐藏 */
+        .dev-buttons-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none; /* 默认隐藏 */
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            max-width: 300px;
+            z-index: 500; /* 提高开发按钮层级 */
+        }
+        
+        .dev-buttons-container.show {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .dev-btn {
+            padding: 8px 12px;
+            background: linear-gradient(to bottom, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            z-index: 501;
+        }
+        
+        .dev-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(to bottom, #ff5252, #d32f2f);
+        }
+        
+        /* 开发者代码输入框 */
+        .dev-code-input {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            display: none;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .dev-code-input.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .dev-code-input h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-family: 'Mali', cursive;
+        }
+        
+        .dev-code-input input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .dev-code-input button {
+            background: linear-gradient(to bottom, #66cc99, #339966);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        /* 提示工具样式 - 重新设计 */
+        .tooltip {
+            position: fixed;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            max-width: 250px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            white-space: nowrap;
+            transform: translate(-50%, -120%);
+            text-align: center;
+        }
+        
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: rgba(0, 0, 0, 0.9) transparent transparent transparent;
+        }
+        
+        .tree-boost-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            z-index: 1;
+            pointer-events: none;
+            animation: pulse 2s infinite;
+        }
+        
+        /* 氧气泡泡样式 - 重新设计 */
+        .oxygen-bubble {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #66ccff, #3399ff 70%, #0066cc);
+            box-shadow: 
+                inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+                inset 0 2px 4px rgba(255, 255, 255, 0.5),
+                0 3px 6px rgba(0, 0, 0, 0.3);
+            z-index: 5; /* 降低泡泡层级，避免遮挡树木 */
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            animation: bubbleAppear 0.5s ease-out forwards, bubbleGlow 2s infinite alternate;
+            transform-origin: center;
+            transition: transform 0.2s;
+            font-size: 10px;
+        }
+        
+        .oxygen-bubble:hover {
+            transform: scale(1.3);
+        }
+        
+        .oxygen-bubble::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 7px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            z-index: 6;
+        }
+        
+        /* 泡泡动画 */
+        @keyframes bubbleAppear {
+            0% { 
+                transform: scale(0) rotate(0deg); 
+                opacity: 0; 
+            }
+            70% { 
+                transform: scale(1.1) rotate(5deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(1) rotate(0deg); 
+                opacity: 1; 
+            }
+        }
+        
+        @keyframes bubbleGlow {
+            0%, 100% { 
+                box-shadow: 
+                    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+                    0 3px 6px rgba(0, 0, 0, 0.3),
+                    0 0 8px rgba(102, 204, 255, 0.5);
+            }
+            50% { 
+                box-shadow: 
+                    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.5),
+                    0 3px 8px rgba(0, 0, 0, 0.4),
+                    0 0 15px rgba(102, 204, 255, 0.8);
+            }
+        }
+        
+        @keyframes bubbleCollect {
+            0% { 
+                transform: scale(1); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: scale(2) translateY(-20px); 
+                opacity: 0; 
+            }
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            color: #2d5a2d;
+            font-weight: bold;
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #ff4444;
+        }
+        
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .stats-table th {
+            background: linear-gradient(to right, #7cc67c, #5a9e5a);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+        }
+        
+        .stats-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+        
+        .stats-table tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        
+        .tree-icon-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tree-icon-small {
+            font-size: 20px;
+        }
+        
+        .total-income {
+            font-weight: bold;
+            color: #ff6600;
+        }
+        
+        /* 背包样式 */
+        .backpack-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .backpack-slot {
+            aspect-ratio: 1;
+            background: linear-gradient(to bottom, #d9b38c, #b38b5a);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .backpack-slot.locked {
+            background: linear-gradient(to bottom, #aaaaaa, #777777);
+        }
+        
+        .backpack-slot.locked::after {
+            content: "🔒";
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .backpack-item {
+            width: 80%;
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .backpack-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .item-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #ffcc00, #ff9900);
+            border-radius: 50%;
+            margin-bottom: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #8a6d00;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .item-name {
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        
+        .item-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .unlock-cost-display {
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #333;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 2px;
+        }
+        
+        .backpack-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 10px;
+        }
+        
+        .backpack-info {
+            font-size: 14px;
+        }
+        
+        .organize-btn {
+            background: linear-gradient(to bottom, #9966ff, #6600cc);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .organize-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .organize-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .unlock-btn {
+            background: linear-gradient(to bottom, #66ccff, #3399ff);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .unlock-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .unlock-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .backpack-stats {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e6f7ff;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        /* 保存提示样式 */
+        .save-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 0.5s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .save-notification.show {
+            opacity: 1;
+        }
+        
+        /* 离线收益提示样式 */
+        .offline-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, #ffcc66, #ff9900);
+            color: #333;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: bold;
+            z-index: 3001;
+            opacity: 0;
+            transition: opacity 0.5s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            font-family: 'Mali', cursive, 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        .offline-notification.show {
+            opacity: 1;
+            animation: bounceOffline 0.8s ease;
+        }
+        
+        @keyframes bounceOffline {
+            0% { transform: translateX(-50%) scale(0.8); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        
+        .offline-amount {
+            font-size: 22px;
+            color: #cc3300;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .offline-time {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* 动画定义 */
+        @keyframes oxygenFloat {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+        
+        @keyframes upgradeBounce {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            50% { transform: translateY(-50px) scale(1.5); opacity: 0.8; }
+            100% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.3; }
+        }
+        
+        @keyframes treeGrow {
+            0% { transform: scale(0.2); }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* 响应式设计 - 修复移动端问题 */
+        @media (max-width: 768px) {
+            .login-box {
+                padding: 25px;
+            }
+            
+            .login-box h2 {
+                font-size: 28px;
+            }
+            
+            .login-btn {
+                padding: 12px;
+                font-size: 16px;
+            }
+            
+            .game-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .game-header-title {
+                font-size: 20px;
+                padding: 10px 0;
+            }
+            
+            .header-left {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            
+            .oxygen-display {
+                min-width: 150px;
+            }
+            
+            .oxygen-value {
+                font-size: 26px;
+            }
+            
+            .header-right {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 8px; /* 减小间距 */
+                z-index: 200;
+            }
+            
+            .farm-grid {
+                gap: 10px;
+            }
+            
+            .btn {
+                padding: 8px 12px;
+                font-size: 12px; /* 减小字体 */
+                z-index: 201;
+                min-height: 36px; /* 减小高度 */
+            }
+            
+            /* 按钮文字简写 - 移动端 */
+            .btn-water { min-width: 70px; }
+            .btn-fertilize { min-width: 80px; }
+            .btn-collect-all { min-width: 90px; font-size: 11px; }
+            .btn-stats { min-width: 70px; }
+            .btn-backpack { min-width: 80px; }
+            .btn-save { min-width: 60px; }
+            
+            .boost-status {
+                flex-wrap: wrap;
+            }
+            
+            .boost-item {
+                flex: 1 0 45%;
+                margin-bottom: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            .dev-buttons-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-top: 15px;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+            
+            .dev-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+            
+            .oxygen-bubble {
+                width: 24px;
+                height: 24px;
+                font-size: 9px;
+                z-index: 5;
+            }
+            
+            .farm-grid-container {
+                min-height: 400px;
+            }
+            
+            .level-value-container {
+                width: 50px; /* 减小尺寸 */
+                height: 50px;
+            }
+            
+            .level-value {
+                font-size: 24px; /* 减小字体 */
+            }
+            
+            .achievements-menu {
+                width: 320px; /* 减小宽度 */
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr; /* 单列布局 */
+            }
+            
+            .upgrade-button {
+                font-size: 10px;
+                padding: 3px 6px;
+                min-width: 45px;
+            }
+            
+            .tree-ornament {
+                font-size: 14px;
+            }
+        }
+        
+        /* 针对小屏幕手机的优化 */
+        @media (max-width: 480px) {
+            .game-header {
+                padding: 12px 10px;
+            }
+            
+            .header-right {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px; /* 更小间距 */
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 11px; /* 更小字体 */
+                min-height: 34px; /* 更小高度 */
+            }
+            
+            /* 按钮文字简写 - 小屏幕 */
+            .btn-water { min-width: 65px; font-size: 11px; }
+            .btn-fertilize { min-width: 75px; font-size: 11px; }
+            .btn-collect-all { min-width: 85px; font-size: 10px; }
+            .btn-stats { min-width: 65px; font-size: 11px; }
+            .btn-backpack { min-width: 75px; font-size: 11px; }
+            .btn-save { min-width: 55px; font-size: 11px; }
+            
+            .oxygen-display, .level-display {
+                padding: 8px 12px;
+            }
+            
+            .boost-item {
+                flex: 1 0 100%;
+            }
+            
+            .dev-buttons-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .farm-grid-container {
+                min-height: 350px;
+            }
+            
+            .level-value-container {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .level-value {
+                font-size: 22px;
+            }
+            
+            .upgrade-button {
+                font-size: 9px;
+                padding: 2px 5px;
+                min-width: 40px;
+            }
+            
+            .tree-ornament {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h2><i class="fas fa-tree"></i> 缺氧！！</h2>
+            <div class="input-group">
+                <label for="saveId">存档ID (6位以上数字)</label>
+                <input type="number" id="saveId" placeholder="请输入6位以上数字" min="100000">
+                <div class="save-status" id="saveStatus"></div>
+            </div>
+            <div class="login-buttons">
+                <button class="login-btn new-game-btn" id="newGameBtn">
+                    <i class="fas fa-plus-circle"></i> 新游戏
+                </button>
+                <button class="login-btn load-game-btn" id="loadGameBtn">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </button>
+                <button class="login-btn delete-save-btn" id="deleteSaveBtn">
+                    <i class="fas fa-trash-alt"></i> 删除存档
+                </button>
+            </div>
+            <div class="login-hint">
+                <p><i class="fas fa-info-circle"></i> 提示：</p>
+                <ul>
+                    <li>存档ID必须为6位以上数字</li>
+                    <li>新游戏：创建新存档，如果ID已存在则无法使用</li>
+                    <li>登录：加载已有存档，可获得离线收益（最多6小时）</li>
+                    <li>删除存档：删除当前输入的存档ID对应的存档</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 开发者代码输入框 -->
+    <div class="dev-code-input" id="devCodeInput">
+        <h3>请输入开发者代码</h3>
+        <input type="text" id="devCode" placeholder="输入代码...">
+        <button id="submitDevCode">确认</button>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div class="game-container" id="gameContainer">
+        <!-- 游戏头部容器 -->
+        <div class="game-header-container">
+            <!-- 游戏标题（移入头部） -->
+            <div class="game-header-title">
+                <i class="fas fa-tree"></i> 缺氧！！ <i class="fas fa-tree"></i>
+            </div>
+            
+            <!-- 开发测试按钮容器 - 默认隐藏 -->
+            <div class="dev-buttons-container" id="devButtonsContainer">
+                <button class="dev-btn" id="addOxygen">+10000氧气</button>
+                <button class="dev-btn" id="quickLevel">快速升级</button>
+                <button class="dev-btn" id="addSuperFertilize">超级肥料</button>
+                <button class="dev-btn" id="simulateOffline">模拟离线</button>
+                <button class="dev-btn" id="spawnBubble">生成泡泡</button>
+            </div>
+            
+            <!-- 游戏头部信息 -->
+            <div class="game-header">
+                <div class="header-left">
+                    <div class="oxygen-display" id="oxygenDisplay">
+                        <div class="oxygen-label">氧气</div>
+                        <div class="oxygen-value" id="oxygen">100.00</div>
+                    </div>
+                    
+                    <div class="level-display">
+                        <div class="level-info">
+                            <div class="level-label">等级</div>
+                            <div class="level-value-container" id="levelContainer">
+                                <div class="level-circle"></div>
+                                <div class="level-value" id="level">1</div>
+                            </div>
+                        </div>
+                        <button class="btn btn-level-up" id="levelUpBtn">
+                            <i class="fas fa-arrow-up"></i> 升级
+                        </button>
+                        
+                        <!-- 成就菜单 -->
+                        <div class="achievements-menu" id="achievementsMenu">
+                            <div class="achievements-header">
+                                <div class="achievements-title">成就系统</div>
+                                <div class="achievements-count" id="achievementsCount">0/30</div>
+                            </div>
+                            <div class="achievements-grid" id="achievementsGrid">
+                                <!-- 成就将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="btn btn-backpack" id="backpackBtn">
+                        <i class="fas fa-backpack"></i> 背包
+                        <div class="badge" id="backpackBadge" style="display: none;">0</div>
+                    </button>
+                    <button class="btn btn-stats" id="statsBtn">
+                        <i class="fas fa-chart-bar"></i> 统计
+                    </button>
+                    <button class="btn btn-water" id="waterBtn">
+                        <i class="fas fa-tint"></i> 浇水
+                    </button>
+                    <button class="btn btn-fertilize" id="fertilizeBtn">
+                        <i class="fas fa-seedling"></i> 施肥
+                    </button>
+                    <button class="btn btn-collect-all" id="collectAllBtn">
+                        <i class="fas fa-bolt"></i> 一键收取
+                    </button>
+                    <button class="btn btn-save" id="saveBtn">
+                        <i class="fas fa-save"></i> 保存
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 农场网格容器 -->
+        <div class="farm-grid-container">
+            <!-- 农场网格 -->
+            <div class="farm-grid" id="farmGrid">
+                <!-- 格子将通过JavaScript动态生成 -->
+            </div>
+            
+            <!-- 泡泡将在这个容器中生成 -->
+        </div>
+        
+        <!-- 增益状态显示 -->
+        <div class="boost-status">
+            <div class="boost-item">
+                <div class="boost-label">浇水状态</div>
+                <div class="boost-value" id="waterStatus">未激活</div>
+                <div class="boost-timer" id="waterTimer"></div>
+            </div>
+            <div class="boost-item">
+                <div class="boost-label">施肥状态</div>
+                <div class="boost-value" id="fertilizeStatus">未激活</div>
+                <div class="boost-timer" id="fertilizeTimer"></div>
+            </div>
+            <div class="boost-item">
+                <div class="boost-label">超级肥料</div>
+                <div class="boost-value" id="superFertilizeStatus">未激活</div>
+                <div class="boost-timer" id="superFertilizeTimer"></div>
+            </div>
+            <div class="boost-item">
+                <div class="boost-label">当前收益倍数</div>
+                <div class="boost-value" id="incomeMultiplier">1.00x</div>
+            </div>
+            <div class="boost-item">
+                <div class="boost-label">已种植树木</div>
+                <div class="boost-value" id="trees">0/16</div>
+            </div>
+        </div>
+        
+        <!-- 统计模态框 -->
+        <div class="modal" id="statsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">树木收益统计</div>
+                    <button class="close-modal" id="closeStatsBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>树木类型</th>
+                            <th>数量</th>
+                            <th>单棵收益</th>
+                            <th>合计收益</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsTableBody">
+                        <!-- 统计数据将通过JavaScript动态生成 -->
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" style="text-align: right; font-weight: bold;">总计每秒收益:</td>
+                            <td class="total-income" id="totalIncomePerSecond">0.00 氧气/秒</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 背包模态框 -->
+        <div class="modal" id="backpackModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">背包</div>
+                    <button class="close-modal" id="closeBackpackBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="backpack-grid" id="backpackGrid">
+                    <!-- 背包格子将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="backpack-controls">
+                    <button class="organize-btn" id="organizeBtn">
+                        <i class="fas fa-sort-alpha-down"></i> 整理背包
+                    </button>
+                    <div class="backpack-info">
+                        <p>已解锁格子: <span id="unlockedSlots">2</span>/16</p>
+                    </div>
+                    <button class="unlock-btn" id="unlockSlotBtn">
+                        <i class="fas fa-unlock"></i> 解锁格子
+                    </button>
+                </div>
+                
+                <div class="backpack-stats">
+                    <p><strong>背包规则:</strong></p>
+                    <p>• 每个格子只能放一个超级肥料</p>
+                    <p>• 每过1分钟有5%的概率自动获得超级肥料</p>
+                    <p>• 使用后树木收益增加1.5倍，持续60秒（可叠加）</p>
+                    <p>• 点击背包中的超级肥料图标使用</p>
+                    <p>• 下一个格子解锁: <span id="nextUnlockCost">300</span> 氧气</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 保存提示 -->
+        <div class="save-notification" id="saveNotification">游戏进度已保存！</div>
+        
+        <!-- 离线收益提示 -->
+        <div class="offline-notification" id="offlineNotification">
+            <div>欢迎回来！离线期间获得了：</div>
+            <div class="offline-amount" id="offlineAmount">0.00 氧气</div>
+            <div class="offline-time" id="offlineTime">离线时间: 0分钟</div>
+        </div>
+        
+        <!-- 提示工具 -->
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <script>
+        // 游戏状态对象
+        const gameState = {
+            version: "2.2.0",
+            oxygen: 100.00,
+            level: 1,
+            unlockedPlots: 4,
+            totalPlots: 16,
+            waterEndTime: 0,
+            fertilizeEndTime: 0,
+            superFertilizeEndTime: 0,
+            waterUsed: false,
+            fertilizeUsed: false,
+            trees: [],
+            incomeMultiplier: 1.00,
+            lastUpdate: Date.now(),
+            oxygenAnimationInterval: null,
+            superFertilizeInterval: null,
+            bubbleInterval: null,
+            backpack: {
+                slots: 16,
+                unlockedSlots: 2,
+                items: []
+            },
+            achievements: [], // 成就数据
+            lastSave: Date.now(),
+            autoSaveInterval: 30000, // 每30秒自动保存一次
+            lastOfflineCheck: Date.now(), // 新增：最后离线检查时间
+            plotBubbles: {} // 存储每个格子上的泡泡 {plotIndex: [bubble1, bubble2, ...]}
+        };
+
+        // 树木类型配置 - 收益减半，使用同一棵树形，通过颜色区分
+        const treeTypes = [
+            { name: '普通树', income: 0.5, upgradeCost: 100, colorClass: 'tree-common', icon: 'fas fa-tree', 
+              bubbleRange: { min: 1, max: 5 }, ornament: null },
+            { name: '铁树', income: 1, upgradeCost: 400, colorClass: 'tree-iron', icon: 'fas fa-tree',
+              bubbleRange: { min: 3, max: 10 }, ornament: null },
+            { name: '银树', income: 3, upgradeCost: 1200, colorClass: 'tree-silver', icon: 'fas fa-tree',
+              bubbleRange: { min: 5, max: 15 }, ornament: null },
+            { name: '金树', income: 9, upgradeCost: 3600, colorClass: 'tree-gold', icon: 'fas fa-tree',
+              bubbleRange: { min: 8, max: 20 }, ornament: null },
+            { name: '钻石树', income: 27, upgradeCost: 10800, colorClass: 'tree-diamond', icon: 'fas fa-tree',
+              bubbleRange: { min: 10, max: 25 }, ornament: { icon: 'fas fa-gem', class: 'diamond' } },
+            { name: '翡翠树', income: 81, upgradeCost: 32400, colorClass: 'tree-emerald', icon: 'fas fa-tree',
+              bubbleRange: { min: 15, max: 35 }, ornament: { icon: 'fas fa-gem', class: 'emerald' } },
+            { name: '红宝石树', income: 243, upgradeCost: 97200, colorClass: 'tree-ruby', icon: 'fas fa-tree',
+              bubbleRange: { min: 20, max: 50 }, ornament: { icon: 'fas fa-gem', class: 'ruby' } },
+            { name: '蓝宝石树', income: 729, upgradeCost: 291600, colorClass: 'tree-sapphire', icon: 'fas fa-tree',
+              bubbleRange: { min: 30, max: 70 }, ornament: { icon: 'fas fa-gem', class: 'sapphire' } },
+            { name: '铂金树', income: 2187, upgradeCost: 874800, colorClass: 'tree-platinum', icon: 'fas fa-tree',
+              bubbleRange: { min: 50, max: 100 }, ornament: { icon: 'fas fa-crown', class: 'crown' } },
+            { name: '铀树', income: 6561, upgradeCost: 2624400, colorClass: 'tree-uranium', icon: 'fas fa-tree',
+              bubbleRange: { min: 100, max: 200 }, ornament: { icon: 'fas fa-atom', class: 'atom' } }
+        ];
+
+        // 成就系统配置 - 30个成就，所有奖励调整为50氧气
+        const achievementsConfig = [
+            // 等级成就 (5个)
+            { id: 'level_5', name: '新手农场主', desc: '达到5级', condition: { type: 'level', target: 5 }, reward: '+50氧气', icon: '🏆' },
+            { id: 'level_10', name: '进阶农场主', desc: '达到10级', condition: { type: 'level', target: 10 }, reward: '+50氧气', icon: '🥈' },
+            { id: 'level_20', name: '资深农场主', desc: '达到20级', condition: { type: 'level', target: 20 }, reward: '+50氧气', icon: '🥇' },
+            { id: 'level_30', name: '大师农场主', desc: '达到30级', condition: { type: 'level', target: 30 }, reward: '+50氧气', icon: '👑' },
+            { id: 'level_50', name: '传奇农场主', desc: '达到50级', condition: { type: 'level', target: 50 }, reward: '+50氧气', icon: '🌟' },
+            { id: 'level_100', name: '百级大神', desc: '达到100级', condition: { type: 'level', target: 100 }, reward: '+50氧气', icon: '👑👑' },
+            
+            // 氧气成就 (5个)
+            { id: 'oxygen_1000', name: '氧气积累者', desc: '累计获得1000氧气', condition: { type: 'totalOxygen', target: 1000 }, reward: '+50氧气', icon: '💨' },
+            { id: 'oxygen_10000', name: '氧气大亨', desc: '累计获得10000氧气', condition: { type: 'totalOxygen', target: 10000 }, reward: '+50氧气', icon: '💨💨' },
+            { id: 'oxygen_100000', name: '氧气巨擘', desc: '累计获得100000氧气', condition: { type: 'totalOxygen', target: 100000 }, reward: '+50氧气', icon: '💨💨💨' },
+            { id: 'oxygen_500000', name: '氧气领主', desc: '累计获得500000氧气', condition: { type: 'totalOxygen', target: 500000 }, reward: '+50氧气', icon: '👑' },
+            { id: 'oxygen_1000000', name: '氧气之神', desc: '累计获得100万氧气', condition: { type: 'totalOxygen', target: 1000000 }, reward: '+50氧气', icon: '✨' },
+            
+            // 树木成就 (10个)
+            { id: 'tree_plant_1', name: '初尝种植', desc: '种植第一棵树', condition: { type: 'treesPlanted', target: 1 }, reward: '+50氧气', icon: '🌱' },
+            { id: 'tree_plant_5', name: '小小农场', desc: '种植5棵树', condition: { type: 'treesPlanted', target: 5 }, reward: '+50氧气', icon: '🌿' },
+            { id: 'tree_plant_16', name: '满园春色', desc: '种满所有16个格子', condition: { type: 'treesPlanted', target: 16 }, reward: '+50氧气', icon: '🌳' },
+            { id: 'tree_gold', name: '黄金时代', desc: '拥有一棵金树', condition: { type: 'treeType', target: 4 }, reward: '+50氧气', icon: '💰' },
+            { id: 'tree_diamond', name: '钻石辉煌', desc: '拥有一棵钻石树', condition: { type: 'treeType', target: 5 }, reward: '+50氧气', icon: '💎' },
+            { id: 'tree_emerald', name: '翡翠梦境', desc: '拥有一棵翡翠树', condition: { type: 'treeType', target: 6 }, reward: '+50氧气', icon: '🟢' },
+            { id: 'tree_ruby', name: '红宝石荣耀', desc: '拥有一棵红宝石树', condition: { type: 'treeType', target: 7 }, reward: '+50氧气', icon: '🔴' },
+            { id: 'tree_sapphire', name: '蓝宝石传说', desc: '拥有一棵蓝宝石树', condition: { type: 'treeType', target: 8 }, reward: '+50氧气', icon: '🔵' },
+            { id: 'tree_platinum', name: '铂金至尊', desc: '拥有一棵铂金树', condition: { type: 'treeType', target: 9 }, reward: '+50氧气', icon: '👑' },
+            { id: 'tree_uranium', name: '铀树觉醒', desc: '拥有一棵铀树', condition: { type: 'treeType', target: 10 }, reward: '+50氧气', icon: '☢️' },
+            { id: 'uranium_16', name: '铀树森林', desc: '种植16颗铀树', condition: { type: 'uraniumCount', target: 16 }, reward: '+50氧气', icon: '☢️☢️' },
+            
+            // 游戏进程成就 (5个)
+            { id: 'first_water', name: '浇水小能手', desc: '第一次浇水', condition: { type: 'waterUsed', target: 1 }, reward: '+50氧气', icon: '💧' },
+            { id: 'first_fertilize', name: '施肥专家', desc: '第一次施肥', condition: { type: 'fertilizeUsed', target: 1 }, reward: '+50氧气', icon: '🌱' },
+            { id: 'collect_100_bubbles', name: '泡泡收集者', desc: '收集100个泡泡', condition: { type: 'bubblesCollected', target: 100 }, reward: '+50氧气', icon: '🫧' },
+            { id: 'backpack_full', name: '背包大师', desc: '解锁所有背包格子', condition: { type: 'backpackSlots', target: 16 }, reward: '+50氧气', icon: '🎒' },
+            
+            // 高级成就 (5个)
+            { id: 'water_100', name: '浇水大师', desc: '浇水100次', condition: { type: 'waterCount', target: 100 }, reward: '+50氧气', icon: '💧💧' },
+            { id: 'fertilize_100', name: '施肥专家', desc: '施肥100次', condition: { type: 'fertilizeCount', target: 100 }, reward: '+50氧气', icon: '🌱🌱' },
+            { id: 'super_fertilize_100', name: '超级肥料狂', desc: '使用100袋超级肥料', condition: { type: 'superFertilizeCount', target: 100 }, reward: '+50氧气', icon: '💎💎' },
+            
+            // 最终成就
+            { id: 'all_achievements', name: '完美达成', desc: '解锁所有成就', condition: { type: 'achievements', target: 30 }, reward: '+50氧气', icon: '🏅' }
+        ];
+
+        // 物品配置
+        const itemTypes = {
+            superFertilize: {
+                name: '超级肥料',
+                icon: '肥',
+                description: '使用后树木收益增加1.5倍，持续60秒，可叠加',
+                effect: 1.5,
+                duration: 60000, // 60秒
+                rarity: 0.05 // 5%概率获得
+            }
+        };
+
+        // DOM元素
+        const farmGrid = document.getElementById('farmGrid');
+        const oxygenElement = document.getElementById('oxygen');
+        const levelElement = document.getElementById('level');
+        const treesElement = document.getElementById('trees');
+        const waterBtn = document.getElementById('waterBtn');
+        const fertilizeBtn = document.getElementById('fertilizeBtn');
+        const levelUpBtn = document.getElementById('levelUpBtn');
+        const statsBtn = document.getElementById('statsBtn');
+        const backpackBtn = document.getElementById('backpackBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const collectAllBtn = document.getElementById('collectAllBtn');
+        const backpackBadge = document.getElementById('backpackBadge');
+        const waterStatusElement = document.getElementById('waterStatus');
+        const fertilizeStatusElement = document.getElementById('fertilizeStatus');
+        const superFertilizeStatusElement = document.getElementById('superFertilizeStatus');
+        const waterTimerElement = document.getElementById('waterTimer');
+        const fertilizeTimerElement = document.getElementById('fertilizeTimer');
+        const superFertilizeTimerElement = document.getElementById('superFertilizeTimer');
+        const incomeMultiplierElement = document.getElementById('incomeMultiplier');
+        const tooltip = document.getElementById('tooltip');
+        const saveNotification = document.getElementById('saveNotification');
+        const offlineNotification = document.getElementById('offlineNotification');
+        const offlineAmountElement = document.getElementById('offlineAmount');
+        const offlineTimeElement = document.getElementById('offlineTime');
+        const addOxygenBtn = document.getElementById('addOxygen');
+        const quickLevelBtn = document.getElementById('quickLevel');
+        const addSuperFertilizeBtn = document.getElementById('addSuperFertilize');
+        const simulateOfflineBtn = document.getElementById('simulateOffline');
+        const spawnBubbleBtn = document.getElementById('spawnBubble');
+        const levelContainer = document.getElementById('levelContainer');
+        const achievementsMenu = document.getElementById('achievementsMenu');
+        const achievementsGrid = document.getElementById('achievementsGrid');
+        const achievementsCount = document.getElementById('achievementsCount');
+        const oxygenDisplay = document.getElementById('oxygenDisplay');
+        const devButtonsContainer = document.getElementById('devButtonsContainer');
+        const devCodeInput = document.getElementById('devCodeInput');
+        const devCode = document.getElementById('devCode');
+        const submitDevCode = document.getElementById('submitDevCode');
+        
+        // 统计模态框相关元素
+        const statsModal = document.getElementById('statsModal');
+        const closeStatsBtn = document.getElementById('closeStatsBtn');
+        const statsTableBody = document.getElementById('statsTableBody');
+        const totalIncomePerSecondElement = document.getElementById('totalIncomePerSecond');
+        
+        // 背包模态框相关元素
+        const backpackModal = document.getElementById('backpackModal');
+        const closeBackpackBtn = document.getElementById('closeBackpackBtn');
+        const backpackGridElement = document.getElementById('backpackGrid');
+        const nextUnlockCostElement = document.getElementById('nextUnlockCost');
+        const unlockedSlotsElement = document.getElementById('unlockedSlots');
+        const unlockSlotBtn = document.getElementById('unlockSlotBtn');
+        const organizeBtn = document.getElementById('organizeBtn');
+
+        // 存档管理变量
+        let currentSaveId = null;
+        
+        // 游戏统计变量
+        let gameStats = {
+            totalOxygenEarned: 0,
+            treesPlanted: 0,
+            bubblesCollected: 0,
+            achievementsUnlocked: 0,
+            waterCount: 0,
+            fertilizeCount: 0,
+            superFertilizeCount: 0,
+            uraniumCount: 0
+        };
+        
+        // 开发者模式相关变量
+        let oxygenClickCount = 0;
+        let lastOxygenClickTime = 0;
+        let devModeActive = false;
+
+        // 格式化数字为两位小数
+        function formatNumber(num) {
+            return parseFloat(num).toFixed(2);
+        }
+
+        // 检查存档是否存在
+        function checkSaveExists(saveId) {
+            const saveKey = `farmOxygenGameSave_${saveId}`;
+            return localStorage.getItem(saveKey) !== null;
+        }
+
+        // 更新背包角标
+        function updateBackpackBadge() {
+            const superFertilizeCount = gameState.backpack.items.filter(item => item.type === 'superFertilize').length;
+            if (superFertilizeCount > 0) {
+                backpackBadge.textContent = superFertilizeCount;
+                backpackBadge.style.display = 'flex';
+                backpackBadge.style.animation = 'blink 2s infinite';
+            } else {
+                backpackBadge.style.display = 'none';
+            }
+        }
+
+        // 保存游戏进度
+        function saveGame() {
+            if (!currentSaveId) return false;
+            
+            try {
+                // 准备保存数据
+                const saveData = {
+                    version: gameState.version,
+                    oxygen: gameState.oxygen,
+                    level: gameState.level,
+                    unlockedPlots: gameState.unlockedPlots,
+                    waterEndTime: gameState.waterEndTime,
+                    fertilizeEndTime: gameState.fertilizeEndTime,
+                    superFertilizeEndTime: gameState.superFertilizeEndTime,
+                    waterUsed: gameState.waterUsed,
+                    fertilizeUsed: gameState.fertilizeUsed,
+                    trees: gameState.trees,
+                    incomeMultiplier: gameState.incomeMultiplier,
+                    backpack: gameState.backpack,
+                    achievements: gameState.achievements,
+                    gameStats: gameStats, // 保存游戏统计
+                    lastSave: Date.now(),
+                    lastOfflineCheck: Date.now(), // 保存最后检查时间
+                    saveId: currentSaveId
+                };
+                
+                // 保存到localStorage
+                const saveKey = `farmOxygenGameSave_${currentSaveId}`;
+                localStorage.setItem(saveKey, JSON.stringify(saveData));
+                
+                // 显示保存提示
+                saveNotification.classList.add('show');
+                setTimeout(() => {
+                    saveNotification.classList.remove('show');
+                }, 2000);
+                
+                console.log('游戏进度已保存，存档ID:', currentSaveId);
+                return true;
+            } catch (error) {
+                console.error('保存游戏失败:', error);
+                return false;
+            }
+        }
+
+        // 加载游戏进度
+        function loadGame(saveId) {
+            if (!saveId) return false;
+            
+            try {
+                const saveKey = `farmOxygenGameSave_${saveId}`;
+                const savedData = localStorage.getItem(saveKey);
+                
+                if (!savedData) {
+                    console.log('没有找到保存的游戏进度');
+                    return false;
+                }
+                
+                const loadedData = JSON.parse(savedData);
+                
+                // 检查版本兼容性
+                if (!loadedData.version || loadedData.version !== gameState.version) {
+                    console.log('游戏版本不匹配，使用默认状态');
+                    return false;
+                }
+                
+                // 恢复游戏状态
+                gameState.oxygen = loadedData.oxygen || gameState.oxygen;
+                gameState.level = loadedData.level || gameState.level;
+                gameState.unlockedPlots = loadedData.unlockedPlots || gameState.unlockedPlots;
+                gameState.waterEndTime = loadedData.waterEndTime || gameState.waterEndTime;
+                gameState.fertilizeEndTime = loadedData.fertilizeEndTime || gameState.fertilizeEndTime;
+                gameState.superFertilizeEndTime = loadedData.superFertilizeEndTime || gameState.superFertilizeEndTime;
+                gameState.waterUsed = loadedData.waterUsed || gameState.waterUsed;
+                gameState.fertilizeUsed = loadedData.fertilizeUsed || gameState.fertilizeUsed;
+                gameState.trees = loadedData.trees || gameState.trees;
+                gameState.incomeMultiplier = loadedData.incomeMultiplier || gameState.incomeMultiplier;
+                gameState.backpack = loadedData.backpack || gameState.backpack;
+                gameState.achievements = loadedData.achievements || [];
+                gameState.lastSave = loadedData.lastSave || Date.now();
+                gameState.lastUpdate = Date.now(); // 重置上次更新时间
+                
+                // 恢复游戏统计
+                gameStats = loadedData.gameStats || gameStats;
+                
+                // 检查是否有离线收益
+                const lastCheckTime = loadedData.lastOfflineCheck || loadedData.lastSave || Date.now();
+                gameState.lastOfflineCheck = lastCheckTime;
+                
+                currentSaveId = saveId;
+                
+                console.log('游戏进度已加载，存档ID:', saveId);
+                
+                // 计算并显示离线收益
+                calculateOfflineIncome();
+                
+                return true;
+            } catch (error) {
+                console.error('加载游戏失败:', error);
+                return false;
+            }
+        }
+
+        // 计算离线收益 - 考虑所有增益效果，收益减半
+        function calculateOfflineIncome() {
+            const now = Date.now();
+            const lastCheckTime = gameState.lastOfflineCheck;
+            const offlineSeconds = Math.floor((now - lastCheckTime) / 1000);
+            
+            // 最大离线时间为6小时（21600秒）
+            const maxOfflineSeconds = 6 * 60 * 60;
+            const actualOfflineSeconds = Math.min(offlineSeconds, maxOfflineSeconds);
+            
+            if (actualOfflineSeconds <= 0) {
+                return 0;
+            }
+            
+            // 计算增益效果
+            let totalIncomeMultiplier = 1.0;
+            
+            // 检查浇水效果
+            if (gameState.waterEndTime > now) {
+                const waterRemainingSeconds = Math.max(0, (gameState.waterEndTime - now) / 1000);
+                const waterActiveSeconds = Math.min(actualOfflineSeconds, waterRemainingSeconds);
+                totalIncomeMultiplier *= Math.pow(1.5, waterActiveSeconds / actualOfflineSeconds);
+            }
+            
+            // 检查施肥效果
+            if (gameState.fertilizeEndTime > now) {
+                const fertilizeRemainingSeconds = Math.max(0, (gameState.fertilizeEndTime - now) / 1000);
+                const fertilizeActiveSeconds = Math.min(actualOfflineSeconds, fertilizeRemainingSeconds);
+                totalIncomeMultiplier *= Math.pow(1.5, fertilizeActiveSeconds / actualOfflineSeconds);
+            }
+            
+            // 检查超级肥料效果
+            if (gameState.superFertilizeEndTime > now) {
+                const superFertilizeRemainingSeconds = Math.max(0, (gameState.superFertilizeEndTime - now) / 1000);
+                const superFertilizeActiveSeconds = Math.min(actualOfflineSeconds, superFertilizeRemainingSeconds);
+                totalIncomeMultiplier *= Math.pow(1.5, superFertilizeActiveSeconds / actualOfflineSeconds);
+            }
+            
+            // 计算每秒基础收益
+            let baseIncomePerSecond = 0;
+            gameState.trees.forEach(tree => {
+                const treeType = treeTypes[tree.type];
+                baseIncomePerSecond += treeType.income;
+            });
+            
+            // 计算离线总收益（收益减半）
+            const offlineIncome = baseIncomePerSecond * actualOfflineSeconds * totalIncomeMultiplier * 0.5;
+            
+            // 更新氧气值
+            gameState.oxygen += offlineIncome;
+            gameStats.totalOxygenEarned += offlineIncome;
+            updateOxygen();
+            
+            // 更新最后检查时间
+            gameState.lastOfflineCheck = now;
+            
+            // 显示离线收益通知
+            if (offlineIncome > 0) {
+                const offlineMinutes = Math.floor(actualOfflineSeconds / 60);
+                const offlineHours = Math.floor(offlineMinutes / 60);
+                const remainingMinutes = offlineMinutes % 60;
+                
+                let timeText = '';
+                if (offlineHours > 0) {
+                    timeText = `${offlineHours}小时${remainingMinutes}分钟`;
+                } else {
+                    timeText = `${offlineMinutes}分钟`;
+                }
+                
+                offlineAmountElement.textContent = `${formatNumber(offlineIncome)} 氧气`;
+                offlineTimeElement.textContent = `离线时间: ${timeText}`;
+                
+                offlineNotification.classList.add('show');
+                setTimeout(() => {
+                    offlineNotification.classList.remove('show');
+                }, 5000);
+                
+                // 保存游戏，更新最后检查时间
+                saveGame();
+            }
+            
+            return offlineIncome;
+        }
+
+        // 删除存档
+        function deleteSave(saveId) {
+            if (!saveId) return false;
+            
+            if (!confirm(`确定要删除存档 ${saveId} 吗？此操作不可恢复！`)) {
+                return false;
+            }
+            
+            try {
+                const saveKey = `farmOxygenGameSave_${saveId}`;
+                localStorage.removeItem(saveKey);
+                console.log('存档已删除，存档ID:', saveId);
+                return true;
+            } catch (error) {
+                console.error('删除存档失败:', error);
+                return false;
+            }
+        }
+
+        // 显示游戏主界面，隐藏登录界面
+        function showGame() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('gameContainer').style.display = 'block';
+            document.body.style.background = 'linear-gradient(135deg, #6aaf6a 0%, #4d8b4d 100%)';
+        }
+
+        // 更新存档状态显示
+        function updateSaveStatus(saveId) {
+            const saveStatusElement = document.getElementById('saveStatus');
+            const saveExists = checkSaveExists(saveId);
+            
+            if (saveExists) {
+                saveStatusElement.textContent = `存档 ${saveId} 已存在`;
+                saveStatusElement.className = 'save-status save-exists';
+            } else {
+                saveStatusElement.textContent = `存档 ${saveId} 不存在`;
+                saveStatusElement.className = 'save-status save-not-exists';
+            }
+        }
+
+        // 初始化农场网格
+        function initFarmGrid() {
+            farmGrid.innerHTML = '';
+            
+            // 初始化每个格子的泡泡数组
+            for (let i = 0; i < gameState.totalPlots; i++) {
+                if (!gameState.plotBubbles[i]) {
+                    gameState.plotBubbles[i] = [];
+                }
+                
+                const plot = document.createElement('div');
+                plot.className = i < gameState.unlockedPlots ? 'farm-plot' : 'farm-plot locked';
+                plot.dataset.index = i;
+                
+                if (i < gameState.unlockedPlots) {
+                    // 已解锁的格子
+                    plot.addEventListener('click', handlePlotClick);
+                    plot.addEventListener('mouseenter', showPlotTooltip);
+                    plot.addEventListener('mouseleave', hideTooltip);
+                    
+                    // 检查是否有树木
+                    const tree = gameState.trees.find(t => t.plotIndex === i);
+                    if (tree) {
+                        renderTree(plot, tree);
+                    } else {
+                        plot.innerHTML = `
+                            <i class="fas fa-seedling" style="color: #8b5a2b; font-size: 30px;"></i>
+                            <div class="upgrade-cost">种植: 50氧气</div>
+                        `;
+                        plot.classList.add('empty');
+                    }
+                } else {
+                    // 未解锁的格子 - 显示需要的等级
+                    const requiredLevel = i - 2;
+                    plot.innerHTML = `
+                        <i class="fas fa-lock lock-icon"></i>
+                        <div class="upgrade-cost">解锁: 等级 ${requiredLevel}</div>
+                    `;
+                }
+                
+                farmGrid.appendChild(plot);
+            }
+            
+            updateTreesCount();
+        }
+
+        // 初始化成就系统
+        function initAchievements() {
+            // 如果成就数据为空，初始化所有成就
+            if (gameState.achievements.length === 0) {
+                gameState.achievements = achievementsConfig.map(achievement => ({
+                    id: achievement.id,
+                    name: achievement.name,
+                    desc: achievement.desc,
+                    condition: achievement.condition,
+                    reward: achievement.reward,
+                    icon: achievement.icon,
+                    unlocked: false,
+                    progress: 0,
+                    target: achievement.condition.target
+                }));
+            }
+            
+            // 检查成就状态
+            checkAchievements();
+            
+            // 更新成就显示
+            updateAchievementsDisplay();
+        }
+
+        // 检查成就状态
+        function checkAchievements() {
+            let unlockedCount = 0;
+            
+            // 计算铀树数量
+            let uraniumCount = 0;
+            gameState.trees.forEach(tree => {
+                if (tree.type === 9) { // 铀树类型索引为9
+                    uraniumCount++;
+                }
+            });
+            gameStats.uraniumCount = uraniumCount;
+            
+            gameState.achievements.forEach(achievement => {
+                if (achievement.unlocked) {
+                    unlockedCount++;
+                    return;
+                }
+                
+                let progress = 0;
+                let isUnlocked = false;
+                
+                switch (achievement.condition.type) {
+                    case 'level':
+                        progress = gameState.level;
+                        isUnlocked = gameState.level >= achievement.condition.target;
+                        break;
+                        
+                    case 'totalOxygen':
+                        progress = gameStats.totalOxygenEarned;
+                        isUnlocked = gameStats.totalOxygenEarned >= achievement.condition.target;
+                        break;
+                        
+                    case 'treesPlanted':
+                        progress = gameStats.treesPlanted;
+                        isUnlocked = gameStats.treesPlanted >= achievement.condition.target;
+                        break;
+                        
+                    case 'treeType':
+                        // 检查是否拥有指定等级的树木
+                        const hasTreeType = gameState.trees.some(tree => tree.type + 1 >= achievement.condition.target);
+                        progress = hasTreeType ? 1 : 0;
+                        isUnlocked = hasTreeType;
+                        break;
+                        
+                    case 'waterUsed':
+                        progress = gameState.waterUsed ? 1 : 0;
+                        isUnlocked = gameState.waterUsed;
+                        break;
+                        
+                    case 'fertilizeUsed':
+                        progress = gameState.fertilizeUsed ? 1 : 0;
+                        isUnlocked = gameState.fertilizeUsed;
+                        break;
+                        
+                    case 'bubblesCollected':
+                        progress = gameStats.bubblesCollected;
+                        isUnlocked = gameStats.bubblesCollected >= achievement.condition.target;
+                        break;
+                        
+                    case 'backpackSlots':
+                        progress = gameState.backpack.unlockedSlots;
+                        isUnlocked = gameState.backpack.unlockedSlots >= achievement.condition.target;
+                        break;
+                        
+                    case 'achievements':
+                        progress = unlockedCount;
+                        isUnlocked = unlockedCount >= achievement.condition.target;
+                        break;
+                        
+                    case 'waterCount':
+                        progress = gameStats.waterCount;
+                        isUnlocked = gameStats.waterCount >= achievement.condition.target;
+                        break;
+                        
+                    case 'fertilizeCount':
+                        progress = gameStats.fertilizeCount;
+                        isUnlocked = gameStats.fertilizeCount >= achievement.condition.target;
+                        break;
+                        
+                    case 'superFertilizeCount':
+                        progress = gameStats.superFertilizeCount;
+                        isUnlocked = gameStats.superFertilizeCount >= achievement.condition.target;
+                        break;
+                        
+                    case 'uraniumCount':
+                        progress = gameStats.uraniumCount;
+                        isUnlocked = gameStats.uraniumCount >= achievement.condition.target;
+                        break;
+                }
+                
+                achievement.progress = Math.min(progress, achievement.target);
+                
+                if (isUnlocked && !achievement.unlocked) {
+                    achievement.unlocked = true;
+                    unlockAchievement(achievement);
+                }
+            });
+            
+            // 更新成就计数
+            updateAchievementsCount();
+        }
+
+        // 解锁成就
+        function unlockAchievement(achievement) {
+            // 显示成就解锁通知
+            showMessage(`成就解锁: ${achievement.name}! 奖励: ${achievement.reward}`);
+            
+            // 应用奖励
+            applyAchievementReward(achievement.reward);
+            
+            // 保存游戏
+            saveGame();
+            
+            // 更新成就显示
+            updateAchievementsDisplay();
+        }
+
+        // 应用成就奖励
+        function applyAchievementReward(reward) {
+            const match = reward.match(/\+(\d+)氧气/);
+            if (match) {
+                const amount = parseInt(match[1]);
+                gameState.oxygen += amount;
+                gameStats.totalOxygenEarned += amount;
+                updateOxygen();
+            }
+        }
+
+        // 更新成就显示
+        function updateAchievementsDisplay() {
+            achievementsGrid.innerHTML = '';
+            
+            gameState.achievements.forEach(achievement => {
+                const achievementElement = document.createElement('div');
+                achievementElement.className = `achievement-item ${achievement.unlocked ? 'unlocked' : ''}`;
+                achievementElement.dataset.id = achievement.id;
+                
+                const progressPercent = (achievement.progress / achievement.target) * 100;
+                const progressText = achievement.condition.type === 'treeType' || 
+                                    achievement.condition.type === 'waterUsed' || 
+                                    achievement.condition.type === 'fertilizeUsed' ? 
+                    (achievement.unlocked ? '已达成' : '未达成') :
+                    `${achievement.progress}/${achievement.target}`;
+                
+                achievementElement.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div class="achievement-desc">${achievement.desc}</div>
+                    <div class="achievement-progress">进度: ${progressText}</div>
+                    <div class="achievement-reward">奖励: ${achievement.reward}</div>
+                `;
+                
+                achievementsGrid.appendChild(achievementElement);
+            });
+        }
+
+        // 更新成就计数
+        function updateAchievementsCount() {
+            const unlockedCount = gameState.achievements.filter(a => a.unlocked).length;
+            achievementsCount.textContent = `${unlockedCount}/30`;
+            
+            // 更新游戏统计
+            gameStats.achievementsUnlocked = unlockedCount;
+        }
+
+        // 显示/隐藏成就菜单
+        function toggleAchievementsMenu() {
+            // 更新成就状态
+            checkAchievements();
+            
+            if (achievementsMenu.classList.contains('active')) {
+                achievementsMenu.classList.remove('active');
+            } else {
+                achievementsMenu.classList.add('active');
+                
+                // 点击其他地方关闭菜单
+                setTimeout(() => {
+                    const closeMenuHandler = (e) => {
+                        if (!e.target.closest('.level-display') && !e.target.closest('.achievements-menu')) {
+                            achievementsMenu.classList.remove('active');
+                            document.removeEventListener('click', closeMenuHandler);
+                        }
+                    };
+                    document.addEventListener('click', closeMenuHandler);
+                }, 10);
+            }
+        }
+
+        // 氧气显示点击事件 - 开发者模式激活
+        function handleOxygenClick() {
+            const now = Date.now();
+            
+            // 重置计数器（如果超过2秒没有点击）
+            if (now - lastOxygenClickTime > 2000) {
+                oxygenClickCount = 0;
+            }
+            
+            oxygenClickCount++;
+            lastOxygenClickTime = now;
+            
+            // 点击6次后显示开发者代码输入框
+            if (oxygenClickCount >= 6) {
+                oxygenClickCount = 0;
+                
+                if (!devModeActive) {
+                    // 显示开发者代码输入框
+                    devCodeInput.classList.add('show');
+                    
+                    // 聚焦输入框
+                    setTimeout(() => {
+                        devCode.focus();
+                    }, 100);
+                } else {
+                    // 如果开发者模式已激活，再次点击6次隐藏测试按钮
+                    devButtonsContainer.classList.remove('show');
+                    devModeActive = false;
+                    showMessage("开发者模式已关闭");
+                }
+            }
+        }
+
+        // 处理开发者代码输入
+        function handleDevCodeSubmit() {
+            const code = devCode.value.trim();
+            
+            if (code === '666666') {
+                // 激活开发者模式
+                devModeActive = true;
+                devButtonsContainer.classList.add('show');
+                devCodeInput.classList.remove('show');
+                devCode.value = '';
+                showMessage("开发者模式已激活！");
+            } else {
+                showMessage("开发者代码错误！");
+                devCode.value = '';
+                devCode.focus();
+            }
+        }
+
+        // 初始化背包
+        function initBackpack() {
+            backpackGridElement.innerHTML = '';
+            
+            for (let i = 0; i < gameState.backpack.slots; i++) {
+                const slot = document.createElement('div');
+                slot.className = i < gameState.backpack.unlockedSlots ? 'backpack-slot' : 'backpack-slot locked';
+                slot.dataset.index = i;
+                
+                // 查找该格子的物品
+                const item = gameState.backpack.items.find(item => item.slotIndex === i);
+                
+                if (item) {
+                    const itemType = itemTypes[item.type];
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'backpack-item';
+                    itemElement.dataset.itemId = item.id;
+                    itemElement.innerHTML = `
+                        <div class="item-icon">${itemType.icon}</div>
+                        <div class="item-name">${itemType.name}</div>
+                    `;
+                    
+                    // 添加点击事件
+                    itemElement.addEventListener('click', () => useItem(item.id));
+                    
+                    slot.appendChild(itemElement);
+                }
+                
+                // 如果是已解锁但空的格子，显示解锁成本
+                if (i < gameState.backpack.unlockedSlots && !item) {
+                    const unlockCost = document.createElement('div');
+                    unlockCost.className = 'unlock-cost-display';
+                    unlockCost.textContent = `空`;
+                    slot.appendChild(unlockCost);
+                }
+                
+                backpackGridElement.appendChild(slot);
+            }
+            
+            // 更新背包信息
+            updateBackpackInfo();
+            
+            // 检查成就
+            checkAchievements();
+        }
+
+        // 整理背包
+        function organizeBackpack() {
+            // 获取所有物品
+            const items = gameState.backpack.items;
+            
+            // 按类型排序（目前只有超级肥料，所以不需要复杂排序）
+            // 重新分配slotIndex，从0开始
+            items.forEach((item, index) => {
+                item.slotIndex = index;
+            });
+            
+            // 重新初始化背包显示
+            initBackpack();
+            showMessage("背包已整理！");
+        }
+
+        // 解锁背包格子
+        function unlockBackpackSlot() {
+            // 检查是否已满
+            if (gameState.backpack.unlockedSlots >= gameState.backpack.slots) {
+                showMessage("背包格子已经全部解锁了！");
+                return;
+            }
+            
+            // 计算解锁成本
+            const cost = 300 * (gameState.backpack.unlockedSlots + 1);
+            
+            // 检查氧气是否足够
+            if (gameState.oxygen < cost) {
+                showMessage(`解锁需要${cost}氧气！`);
+                return;
+            }
+            
+            // 扣除氧气并解锁格子
+            gameState.oxygen -= cost;
+            gameState.backpack.unlockedSlots++;
+            
+            updateOxygen();
+            initBackpack();
+            saveGame(); // 保存游戏
+            showMessage(`成功解锁第${gameState.backpack.unlockedSlots}个背包格子！`);
+            
+            // 检查成就
+            checkAchievements();
+        }
+
+        // 更新背包信息
+        function updateBackpackInfo() {
+            const nextCost = 300 * (gameState.backpack.unlockedSlots + 1);
+            nextUnlockCostElement.textContent = nextCost;
+            unlockedSlotsElement.textContent = `${gameState.backpack.unlockedSlots}/${gameState.backpack.slots}`;
+            
+            // 更新解锁按钮状态
+            if (gameState.backpack.unlockedSlots >= gameState.backpack.slots) {
+                unlockSlotBtn.disabled = true;
+                unlockSlotBtn.innerHTML = '<i class="fas fa-check"></i> 已全部解锁';
+            } else {
+                unlockSlotBtn.disabled = false;
+                unlockSlotBtn.innerHTML = `<i class="fas fa-unlock"></i> 解锁格子 (${nextCost}氧气)`;
+            }
+        }
+
+        // 添加物品到背包
+        function addItemToBackpack(itemType, count = 1) {
+            // 检查背包是否已满
+            const usedSlots = gameState.backpack.items.length;
+            if (usedSlots >= gameState.backpack.unlockedSlots) {
+                showMessage("背包已满！");
+                return false;
+            }
+            
+            // 每个格子只能放一个物品，不能叠加
+            // 找到第一个空位
+            const usedSlotIndices = gameState.backpack.items.map(item => item.slotIndex);
+            let emptySlotIndex = 0;
+            while (usedSlotIndices.includes(emptySlotIndex)) {
+                emptySlotIndex++;
+            }
+            
+            // 创建新物品
+            const newItem = {
+                id: Date.now() + Math.random(),
+                type: itemType,
+                slotIndex: emptySlotIndex
+            };
+            
+            gameState.backpack.items.push(newItem);
+            
+            // 更新背包显示和角标
+            initBackpack();
+            updateBackpackBadge();
+            saveGame(); // 保存游戏
+            return true;
+        }
+
+        // 使用物品
+        function useItem(itemId) {
+            const itemIndex = gameState.backpack.items.findIndex(item => item.id === itemId);
+            
+            if (itemIndex === -1) {
+                showMessage("物品不存在！");
+                return;
+            }
+            
+            const item = gameState.backpack.items[itemIndex];
+            const itemType = itemTypes[item.type];
+            
+            // 根据物品类型应用效果
+            if (item.type === 'superFertilize') {
+                activateSuperFertilize();
+                
+                // 增加使用次数统计
+                gameStats.superFertilizeCount++;
+                
+                // 移除物品
+                gameState.backpack.items.splice(itemIndex, 1);
+                
+                initBackpack();
+                updateBackpackBadge();
+                
+                // 检查成就
+                checkAchievements();
+                
+                saveGame(); // 保存游戏
+            }
+        }
+
+        // 激活超级肥料 - 可叠加使用
+        function activateSuperFertilize() {
+            const now = Date.now();
+            const duration = itemTypes.superFertilize.duration; // 60秒
+            
+            // 如果超级肥料已经激活，则延长持续时间
+            if (gameState.superFertilizeEndTime > now) {
+                // 延长持续时间
+                gameState.superFertilizeEndTime += duration;
+            } else {
+                // 否则设置新的结束时间
+                gameState.superFertilizeEndTime = now + duration;
+            }
+            
+            // 重新计算收益倍数
+            calculateIncomeMultiplier();
+            
+            updateBoostStatus();
+            showMessage("超级肥料激活！树木收益增加1.5倍，持续60秒（效果可叠加）");
+            saveGame(); // 保存游戏
+        }
+
+        // 计算总收益倍数
+        function calculateIncomeMultiplier() {
+            const now = Date.now();
+            let multiplier = 1.0;
+            
+            // 检查浇水效果
+            if (gameState.waterEndTime > now) {
+                multiplier *= 1.5;
+            }
+            
+            // 检查施肥效果
+            if (gameState.fertilizeEndTime > now) {
+                multiplier *= 1.5;
+            }
+            
+            // 检查超级肥料效果
+            if (gameState.superFertilizeEndTime > now) {
+                multiplier *= 1.5;
+            }
+            
+            gameState.incomeMultiplier = multiplier;
+            updateBoostStatus();
+            
+            return multiplier;
+        }
+
+        // 每分钟检查是否获得超级肥料
+        function startSuperFertilizeTimer() {
+            // 清除现有的定时器（如果有）
+            if (gameState.superFertilizeInterval) {
+                clearInterval(gameState.superFertilizeInterval);
+            }
+            
+            // 每分钟执行一次
+            gameState.superFertilizeInterval = setInterval(() => {
+                // 5%概率获得超级肥料
+                if (Math.random() < itemTypes.superFertilize.rarity) {
+                    const added = addItemToBackpack('superFertilize', 1);
+                    if (added) {
+                        showMessage("幸运！你获得了超级肥料！");
+                    } else {
+                        showMessage("背包已满，无法获得超级肥料！");
+                    }
+                }
+            }, 60 * 1000); // 每分钟执行一次
+        }
+
+        // 渲染树木
+        function renderTree(plot, tree) {
+            plot.innerHTML = '';
+            plot.classList.remove('empty');
+            
+            const treeType = treeTypes[tree.type];
+            
+            // 创建树容器
+            const treeContainer = document.createElement('div');
+            treeContainer.style.position = 'relative';
+            treeContainer.style.display = 'flex';
+            treeContainer.style.alignItems = 'center';
+            treeContainer.style.justifyContent = 'center';
+            treeContainer.style.width = '100%';
+            treeContainer.style.height = '100%';
+            
+            // 创建树木图标 - 使用同一棵树形，通过颜色区分
+            const treeElement = document.createElement('i');
+            treeElement.className = `${treeType.icon} tree ${treeType.colorClass}`;
+            treeElement.style.animation = 'treeGrow 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            
+            // 动态设置树木大小，根据等级逐渐增大，最大不超过格子尺寸的1.5倍
+            const baseSize = 40; // 基础大小
+            const sizeIncrement = 5; // 每级增加的大小
+            const maxSize = 60; // 最大为60px
+            
+            let treeSize = baseSize + (tree.type * sizeIncrement);
+            treeSize = Math.min(treeSize, maxSize);
+            
+            treeElement.style.fontSize = `${treeSize}px`;
+            
+            treeContainer.appendChild(treeElement);
+            
+            // 如果有挂件，添加挂件
+            if (treeType.ornament) {
+                const ornament = document.createElement('i');
+                ornament.className = `${treeType.ornament.icon} tree-ornament ${treeType.ornament.class}`;
+                treeContainer.appendChild(ornament);
+            }
+            
+            const levelBadge = document.createElement('div');
+            levelBadge.className = 'tree-level';
+            levelBadge.textContent = tree.type + 1;
+            
+            // 移除升级成本显示（已种植树木不显示）
+            // 注意：这里不再添加upgrade-cost元素
+            
+            // 添加升级按钮 - 常显示
+            const upgradeButton = document.createElement('button');
+            upgradeButton.className = 'upgrade-button';
+            upgradeButton.textContent = `升:${treeType.upgradeCost}`;
+            upgradeButton.addEventListener('click', (e) => {
+                e.stopPropagation(); // 防止触发格子点击事件
+                upgradeTree(tree.plotIndex);
+            });
+            
+            plot.appendChild(treeContainer);
+            plot.appendChild(levelBadge);
+            plot.appendChild(upgradeButton);
+            
+            // 添加增益效果层（如果激活）
+            if (gameState.waterEndTime > Date.now() || gameState.fertilizeEndTime > Date.now() || gameState.superFertilizeEndTime > Date.now()) {
+                const boostLayer = document.createElement('div');
+                boostLayer.className = 'tree-boost-effect';
+                plot.appendChild(boostLayer);
+            }
+            
+            // 渲染该格子上的泡泡
+            renderBubblesOnPlot(plot, tree.plotIndex);
+        }
+
+        // 在格子上渲染泡泡
+        function renderBubblesOnPlot(plot, plotIndex) {
+            // 获取该格子上的泡泡
+            const bubbles = gameState.plotBubbles[plotIndex] || [];
+            
+            // 清除之前渲染的泡泡
+            const existingBubbles = plot.querySelectorAll('.oxygen-bubble');
+            existingBubbles.forEach(bubble => bubble.remove());
+            
+            // 重新渲染泡泡
+            bubbles.forEach((bubble, index) => {
+                const bubbleElement = createBubbleElement(bubble, plot, index, bubbles.length);
+                plot.appendChild(bubbleElement);
+            });
+        }
+
+        // 创建泡泡元素
+        function createBubbleElement(bubble, plot, index, totalBubbles) {
+            const bubbleElement = document.createElement('div');
+            bubbleElement.className = 'oxygen-bubble';
+            bubbleElement.dataset.bubbleId = bubble.id;
+            bubbleElement.textContent = bubble.value;
+            
+            // 计算泡泡位置（在格子内随机分布，但确保不超过6个）
+            const plotRect = plot.getBoundingClientRect();
+            const plotWidth = plotRect.width;
+            const plotHeight = plotRect.height;
+            
+            // 计算泡泡位置 - 使用网格布局确保不重叠
+            const gridSize = 3; // 3x3网格
+            const maxBubblesPerPlot = 6;
+            
+            // 计算行列位置
+            const row = Math.floor(index / gridSize);
+            const col = index % gridSize;
+            
+            // 计算网格单元大小
+            const cellWidth = plotWidth / gridSize;
+            const cellHeight = plotHeight / gridSize;
+            
+            // 在网格单元内随机位置
+            const offsetX = Math.random() * (cellWidth * 0.6);
+            const offsetY = Math.random() * (cellHeight * 0.6);
+            
+            // 最终位置
+            const x = col * cellWidth + offsetX + (cellWidth * 0.2);
+            const y = row * cellHeight + offsetY + (cellHeight * 0.2);
+            
+            bubbleElement.style.left = `${x}px`;
+            bubbleElement.style.top = `${y}px`;
+            
+            // 添加点击事件
+            bubbleElement.addEventListener('click', (e) => {
+                e.stopPropagation(); // 防止触发格子点击事件
+                collectBubble(bubble.id, plot.dataset.index);
+            });
+            
+            return bubbleElement;
+        }
+
+        // 处理格子点击
+        function handlePlotClick(event) {
+            const plot = event.currentTarget;
+            const index = parseInt(plot.dataset.index);
+            
+            // 查找该格子的树木
+            const treeIndex = gameState.trees.findIndex(t => t.plotIndex === index);
+            
+            if (treeIndex === -1) {
+                // 种植新树
+                if (gameState.oxygen >= 50) {  // 种植成本为50氧气
+                    gameState.oxygen -= 50;
+                    gameStats.totalOxygenEarned += 50; // 统计消耗
+                    gameStats.treesPlanted++; // 增加树木种植统计
+                    updateOxygen();
+                    
+                    const newTree = {
+                        plotIndex: index,
+                        type: 0, // 普通树
+                        lastHarvest: Date.now()
+                    };
+                    
+                    gameState.trees.push(newTree);
+                    renderTree(plot, newTree);
+                    updateTreesCount();
+                    
+                    // 种植动画
+                    createOxygenAnimation(plot, -50);
+                    
+                    // 生长动画
+                    plot.querySelector('.tree').style.animation = 'treeGrow 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    
+                    // 检查成就
+                    checkAchievements();
+                    
+                    saveGame(); // 保存游戏
+                } else {
+                    showMessage("氧气不足！");
+                }
+            } else {
+                // 点击有树的格子不执行升级，升级通过升级按钮执行
+                // 这里可以添加其他功能，比如显示详细信息
+            }
+        }
+
+        // 升级树木
+        function upgradeTree(plotIndex) {
+            const treeIndex = gameState.trees.findIndex(t => t.plotIndex === plotIndex);
+            
+            if (treeIndex === -1) {
+                showMessage("该格子没有树木！");
+                return;
+            }
+            
+            const tree = gameState.trees[treeIndex];
+            const nextType = tree.type + 1;
+            
+            if (nextType >= treeTypes.length) {
+                showMessage("这棵树已经达到最高等级！");
+                return;
+            }
+            
+            const upgradeCost = treeTypes[tree.type].upgradeCost;
+            
+            if (gameState.oxygen < upgradeCost) {
+                showMessage(`升级需要${upgradeCost}氧气！`);
+                return;
+            }
+            
+            gameState.oxygen -= upgradeCost;
+            gameStats.totalOxygenEarned += upgradeCost; // 统计消耗
+            updateOxygen();
+            
+            gameState.trees[treeIndex].type = nextType;
+            
+            const plot = document.querySelector(`.farm-plot[data-index="${plotIndex}"]`);
+            renderTree(plot, gameState.trees[treeIndex]);
+            
+            // 升级动画
+            createUpgradeAnimation(plot, `升级到${treeTypes[nextType].name}`);
+            
+            // 检查成就
+            checkAchievements();
+            
+            saveGame(); // 保存游戏
+            showMessage(`成功升级到${treeTypes[nextType].name}！`);
+        }
+
+        // 显示格子提示信息 - 修复位置问题
+        function showPlotTooltip(event) {
+            const plot = event.currentTarget;
+            const index = parseInt(plot.dataset.index);
+            
+            // 查找该格子的树木
+            const tree = gameState.trees.find(t => t.plotIndex === index);
+            
+            if (tree) {
+                const treeType = treeTypes[tree.type];
+                const income = treeType.income * gameState.incomeMultiplier;
+                tooltip.innerHTML = `
+                    <strong>${treeType.name}</strong><br>
+                    收益: ${formatNumber(income)} 氧气/秒<br>
+                    升级需要: ${treeType.upgradeCost} 氧气
+                `;
+            } else {
+                tooltip.innerHTML = `
+                    <strong>空地</strong><br>
+                    点击种植普通树<br>
+                    消耗: 50 氧气
+                `;
+            }
+            
+            // 获取鼠标位置
+            const mouseX = event.clientX;
+            const mouseY = event.clientY;
+            
+            // 设置tooltip位置
+            tooltip.style.left = `${mouseX}px`;
+            tooltip.style.top = `${mouseY}px`;
+            
+            // 确保tooltip不会超出视口
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // 调整水平位置
+            if (tooltipRect.right > windowWidth) {
+                tooltip.style.left = `${windowWidth - tooltipRect.width}px`;
+            }
+            if (tooltipRect.left < 0) {
+                tooltip.style.left = '0px';
+            }
+            
+            // 调整垂直位置
+            if (tooltipRect.bottom > windowHeight) {
+                tooltip.style.top = `${windowHeight - tooltipRect.height}px`;
+            }
+            if (tooltipRect.top < 0) {
+                tooltip.style.top = '0px';
+            }
+            
+            tooltip.style.opacity = 1;
+        }
+
+        // 隐藏提示
+        function hideTooltip() {
+            tooltip.style.opacity = 0;
+        }
+
+        // 创建氧气动画
+        function createOxygenAnimation(element, amount) {
+            const oxygen = document.createElement('div');
+            oxygen.className = 'oxygen-animation';
+            oxygen.textContent = amount >= 0 ? `+${formatNumber(amount)}` : `${formatNumber(amount)}`;
+            oxygen.style.color = amount >= 0 ? '#66ccff' : '#ff4444';
+            oxygen.style.left = `${Math.random() * 60 + 20}%`;
+            
+            element.appendChild(oxygen);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                oxygen.remove();
+            }, 2000);
+        }
+
+        // 创建升级动画
+        function createUpgradeAnimation(element, text) {
+            const upgrade = document.createElement('div');
+            upgrade.className = 'upgrade-animation';
+            upgrade.textContent = text;
+            upgrade.style.left = `${Math.random() * 60 + 20}%`;
+            
+            element.appendChild(upgrade);
+            
+            // 动画结束后移除元素
+            setTimeout(() => {
+                upgrade.remove();
+            }, 1500);
+        }
+
+        // 浇水功能
+        function activateWater() {
+            if (gameState.level < 5) {
+                showMessage("需要达到5级才能使用浇水功能！");
+                return;
+            }
+            
+            if (gameState.waterUsed) {
+                showMessage("今天已经浇过水了！");
+                return;
+            }
+            
+            if (gameState.oxygen < 100) {
+                showMessage("氧气不足！");
+                return;
+            }
+            
+            gameState.oxygen -= 100;
+            gameStats.totalOxygenEarned += 100; // 统计消耗
+            gameState.waterEndTime = Date.now() + (6 * 60 * 60 * 1000); // 6小时
+            gameState.waterUsed = true;
+            gameStats.waterCount++; // 增加浇水次数统计
+            
+            updateOxygen();
+            updateButtons();
+            calculateIncomeMultiplier();
+            showMessage("浇水成功！树木收益增加1.5倍持续6小时");
+            
+            // 浇水动画效果
+            document.querySelectorAll('.farm-plot:not(.locked)').forEach(plot => {
+                const waterEffect = document.createElement('div');
+                waterEffect.style.position = 'absolute';
+                waterEffect.style.top = '0';
+                waterEffect.style.left = '0';
+                waterEffect.style.width = '100%';
+                waterEffect.style.height = '100%';
+                waterEffect.style.background = 'radial-gradient(circle, rgba(64, 164, 255, 0.4) 0%, rgba(64, 164, 255, 0) 70%)';
+                waterEffect.style.borderRadius = '10px';
+                waterEffect.style.zIndex = '1';
+                waterEffect.style.pointerEvents = 'none';
+                waterEffect.style.animation = 'fadeIn 0.5s, pulse 2s infinite';
+                
+                plot.appendChild(waterEffect);
+                
+                // 10秒后移除效果
+                setTimeout(() => {
+                    if (waterEffect.parentNode) {
+                        waterEffect.parentNode.removeChild(waterEffect);
+                    }
+                }, 10000);
+            });
+            
+            // 禁用浇水按钮
+            waterBtn.disabled = true;
+            
+            // 检查成就
+            checkAchievements();
+            
+            // 24小时后重置浇水使用状态
+            setTimeout(() => {
+                gameState.waterUsed = false;
+                updateButtons();
+                saveGame(); // 保存状态变化
+            }, 24 * 60 * 60 * 1000); // 24小时
+            
+            saveGame(); // 保存游戏
+        }
+
+        // 施肥功能
+        function activateFertilize() {
+            if (gameState.level < 10) {
+                showMessage("需要达到10级才能使用施肥功能！");
+                return;
+            }
+            
+            if (gameState.fertilizeUsed) {
+                showMessage("今天已经施过肥了！");
+                return;
+            }
+            
+            if (gameState.oxygen < 100) {
+                showMessage("氧气不足！");
+                return;
+            }
+            
+            gameState.oxygen -= 100;
+            gameStats.totalOxygenEarned += 100; // 统计消耗
+            gameState.fertilizeEndTime = Date.now() + (6 * 60 * 60 * 1000); // 6小时
+            gameState.fertilizeUsed = true;
+            gameStats.fertilizeCount++; // 增加施肥次数统计
+            
+            updateOxygen();
+            updateButtons();
+            calculateIncomeMultiplier();
+            showMessage("施肥成功！树木收益增加1.5倍持续6小时");
+            
+            // 施肥动画效果
+            document.querySelectorAll('.farm-plot:not(.locked)').forEach(plot => {
+                const fertilizeEffect = document.createElement('div');
+                fertilizeEffect.style.position = 'absolute';
+                fertilizeEffect.style.top = '0';
+                fertilizeEffect.style.left = '0';
+                fertilizeEffect.style.width = '100%';
+                fertilizeEffect.style.height = '100%';
+                fertilizeEffect.style.background = 'radial-gradient(circle, rgba(255, 215, 0, 0.4) 0%, rgba(255, 215, 0, 0) 70%)';
+                fertilizeEffect.style.borderRadius = '10px';
+                fertilizeEffect.style.zIndex = '1';
+                fertilizeEffect.style.pointerEvents = 'none';
+                fertilizeEffect.style.animation = 'fadeIn 0.5s, pulse 2s infinite';
+                
+                plot.appendChild(fertilizeEffect);
+                
+                // 10秒后移除效果
+                setTimeout(() => {
+                    if (fertilizeEffect.parentNode) {
+                        fertilizeEffect.parentNode.removeChild(fertilizeEffect);
+                    }
+                }, 10000);
+            });
+            
+            // 禁用施肥按钮
+            fertilizeBtn.disabled = true;
+            
+            // 检查成就
+            checkAchievements();
+            
+            // 24小时后重置施肥使用状态
+            setTimeout(() => {
+                gameState.fertilizeUsed = false;
+                updateButtons();
+                saveGame(); // 保存状态变化
+            }, 24 * 60 * 60 * 1000); // 24小时
+            
+            saveGame(); // 保存游戏
+        }
+
+        // 一键收取功能
+        function collectAllBubbles() {
+            if (gameState.level < 15) {
+                showMessage("需要达到15级才能使用一键收取功能！");
+                return;
+            }
+            
+            let totalCollected = 0;
+            let bubbleCount = 0;
+            
+            // 收集所有泡泡
+            for (const plotIndex in gameState.plotBubbles) {
+                const bubbles = gameState.plotBubbles[plotIndex];
+                if (bubbles && bubbles.length > 0) {
+                    // 计算该格子泡泡总价值
+                    const plotTotal = bubbles.reduce((sum, bubble) => sum + bubble.value, 0);
+                    totalCollected += plotTotal;
+                    bubbleCount += bubbles.length;
+                    
+                    // 清空该格子的泡泡
+                    gameState.plotBubbles[plotIndex] = [];
+                    
+                    // 更新该格子的显示
+                    const plot = document.querySelector(`.farm-plot[data-index="${plotIndex}"]`);
+                    if (plot) {
+                        const existingBubbles = plot.querySelectorAll('.oxygen-bubble');
+                        existingBubbles.forEach(bubble => bubble.remove());
+                        
+                        // 显示收集动画
+                        createOxygenAnimation(plot, plotTotal);
+                    }
+                }
+            }
+            
+            if (totalCollected > 0) {
+                // 更新氧气和统计
+                gameState.oxygen += totalCollected;
+                gameStats.totalOxygenEarned += totalCollected;
+                gameStats.bubblesCollected += bubbleCount;
+                updateOxygen();
+                
+                // 显示消息
+                showMessage(`一键收取成功！收集了 ${bubbleCount} 个泡泡，获得 ${totalCollected} 氧气！`);
+                
+                // 检查成就
+                checkAchievements();
+                
+                // 保存游戏
+                saveGame();
+            } else {
+                showMessage("当前没有可收集的泡泡！");
+            }
+        }
+
+        // 升级玩家等级 - 添加等级上限100级
+        function levelUp() {
+            // 检查等级上限
+            if (gameState.level >= 100) {
+                showMessage("已达到最大等级100级！");
+                levelUpBtn.disabled = true;
+                levelUpBtn.innerHTML = '<i class="fas fa-arrow-up"></i> 已达上限';
+                return;
+            }
+            
+            const cost = 1000 * gameState.level;
+            
+            if (gameState.oxygen < cost) {
+                showMessage(`升级需要${formatNumber(cost)}氧气！`);
+                return;
+            }
+            
+            gameState.oxygen -= cost;
+            gameStats.totalOxygenEarned += cost; // 统计消耗
+            gameState.level++;
+            gameState.unlockedPlots = Math.min(gameState.unlockedPlots + 1, gameState.totalPlots);
+            
+            updateOxygen();
+            updateLevel();
+            updateButtons(); // 更新按钮状态（检查是否达到5级或10级）
+            initFarmGrid();
+            
+            createOxygenAnimation(levelUpBtn, -cost);
+            
+            // 检查成就
+            checkAchievements();
+            
+            // 如果达到100级，更新按钮状态
+            if (gameState.level >= 100) {
+                levelUpBtn.disabled = true;
+                levelUpBtn.innerHTML = '<i class="fas fa-arrow-up"></i> 已达上限';
+            }
+            
+            saveGame(); // 保存游戏
+            showMessage(`恭喜升级到${gameState.level}级！解锁了新土地！`);
+        }
+
+        // 更新氧气显示
+        function updateOxygen() {
+            oxygenElement.textContent = formatNumber(gameState.oxygen);
+            oxygenElement.style.animation = 'none';
+            setTimeout(() => {
+                oxygenElement.style.animation = 'bounce 0.5s';
+            }, 10);
+        }
+
+        // 更新等级显示
+        function updateLevel() {
+            levelElement.textContent = gameState.level;
+        }
+
+        // 更新树木计数
+        function updateTreesCount() {
+            treesElement.textContent = `${gameState.trees.length}/${gameState.totalPlots}`;
+        }
+
+        // 更新增益状态显示
+        function updateBoostStatus() {
+            const now = Date.now();
+            
+            // 浇水状态
+            if (gameState.waterEndTime > now) {
+                const remainingTime = Math.max(0, gameState.waterEndTime - now);
+                const minutes = Math.floor(remainingTime / (60 * 1000));
+                const seconds = Math.floor((remainingTime % (60 * 1000)) / 1000);
+                waterStatusElement.textContent = "激活 (1.5倍)";
+                waterTimerElement.textContent = `${minutes}分${seconds}秒`;
+                waterStatusElement.classList.add('boost-active');
+            } else {
+                waterStatusElement.textContent = "未激活";
+                waterTimerElement.textContent = "";
+                waterStatusElement.classList.remove('boost-active');
+            }
+            
+            // 施肥状态
+            if (gameState.fertilizeEndTime > now) {
+                const remainingTime = Math.max(0, gameState.fertilizeEndTime - now);
+                const minutes = Math.floor(remainingTime / (60 * 1000));
+                const seconds = Math.floor((remainingTime % (60 * 1000)) / 1000);
+                fertilizeStatusElement.textContent = "激活 (1.5倍)";
+                fertilizeTimerElement.textContent = `${minutes}分${seconds}秒`;
+                fertilizeStatusElement.classList.add('boost-active');
+            } else {
+                fertilizeStatusElement.textContent = "未激活";
+                fertilizeTimerElement.textContent = "";
+                fertilizeStatusElement.classList.remove('boost-active');
+            }
+            
+            // 超级肥料状态
+            if (gameState.superFertilizeEndTime > now) {
+                const remainingTime = Math.max(0, gameState.superFertilizeEndTime - now);
+                const seconds = Math.floor(remainingTime / 1000);
+                superFertilizeStatusElement.textContent = "激活 (1.5倍)";
+                superFertilizeTimerElement.textContent = `${seconds}秒`;
+                superFertilizeStatusElement.classList.add('boost-active');
+            } else {
+                superFertilizeStatusElement.textContent = "未激活";
+                superFertilizeTimerElement.textContent = "";
+                superFertilizeStatusElement.classList.remove('boost-active');
+            }
+            
+            // 收益倍数
+            incomeMultiplierElement.textContent = `${formatNumber(gameState.incomeMultiplier)}x`;
+            if (gameState.incomeMultiplier > 1) incomeMultiplierElement.classList.add('boost-active');
+            else incomeMultiplierElement.classList.remove('boost-active');
+        }
+
+        // 更新按钮状态
+        function updateButtons() {
+            waterBtn.disabled = gameState.waterUsed || gameState.level < 5;
+            fertilizeBtn.disabled = gameState.fertilizeUsed || gameState.level < 10;
+            collectAllBtn.disabled = gameState.level < 15;
+            
+            if (gameState.level < 5) {
+                waterBtn.innerHTML = `<i class="fas fa-tint"></i> 5级`;
+            } else if (gameState.waterUsed) {
+                waterBtn.innerHTML = '<i class="fas fa-tint"></i> 已浇';
+            } else {
+                waterBtn.innerHTML = '<i class="fas fa-tint"></i> 浇水';
+            }
+            
+            if (gameState.level < 10) {
+                fertilizeBtn.innerHTML = `<i class="fas fa-seedling"></i> 10级`;
+            } else if (gameState.fertilizeUsed) {
+                fertilizeBtn.innerHTML = '<i class="fas fa-seedling"></i> 已施';
+            } else {
+                fertilizeBtn.innerHTML = '<i class="fas fa-seedling"></i> 施肥';
+            }
+            
+            if (gameState.level < 15) {
+                collectAllBtn.innerHTML = `<i class="fas fa-bolt"></i> 15级`;
+            } else {
+                collectAllBtn.innerHTML = '<i class="fas fa-bolt"></i> 一键收';
+            }
+            
+            // 检查等级上限
+            if (gameState.level >= 100) {
+                levelUpBtn.disabled = true;
+                levelUpBtn.innerHTML = '<i class="fas fa-arrow-up"></i> 已达上限';
+            } else {
+                levelUpBtn.disabled = false;
+                levelUpBtn.innerHTML = '<i class="fas fa-arrow-up"></i> 升级';
+            }
+        }
+
+        // 显示消息
+        function showMessage(message) {
+            const messageEl = document.createElement('div');
+            messageEl.style.position = 'fixed';
+            messageEl.style.top = '20px';
+            messageEl.style.left = '50%';
+            messageEl.style.transform = 'translateX(-50%)';
+            messageEl.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+            messageEl.style.color = 'white';
+            messageEl.style.padding = '12px 24px';
+            messageEl.style.borderRadius = '10px';
+            messageEl.style.zIndex = 2000;
+            messageEl.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+            messageEl.style.animation = 'fadeIn 0.3s';
+            messageEl.textContent = message;
+            
+            document.body.appendChild(messageEl);
+            
+            setTimeout(() => {
+                messageEl.style.opacity = '0';
+                messageEl.style.transition = 'opacity 0.5s';
+                setTimeout(() => {
+                    if (messageEl.parentNode) {
+                        document.body.removeChild(messageEl);
+                    }
+                }, 500);
+            }, 3000);
+        }
+
+        // 计算在线收入
+        function calculateIncome() {
+            const now = Date.now();
+            const elapsed = (now - gameState.lastUpdate) / 1000; // 秒
+            
+            let totalIncome = 0;
+            
+            gameState.trees.forEach(tree => {
+                const treeType = treeTypes[tree.type];
+                totalIncome += treeType.income * elapsed * gameState.incomeMultiplier;
+            });
+            
+            gameState.oxygen += totalIncome;
+            gameStats.totalOxygenEarned += totalIncome;
+            gameState.lastUpdate = now;
+            
+            updateOxygen();
+            
+            // 定期自动保存
+            if (now - gameState.lastSave > gameState.autoSaveInterval) {
+                saveGame();
+                gameState.lastSave = now;
+            }
+        }
+
+        // 每秒产生氧气动画
+        function startOxygenAnimations() {
+            // 清除现有的定时器（如果有）
+            if (gameState.oxygenAnimationInterval) {
+                clearInterval(gameState.oxygenAnimationInterval);
+            }
+            
+            // 每秒执行一次
+            gameState.oxygenAnimationInterval = setInterval(() => {
+                // 为每棵树产生氧气动画
+                gameState.trees.forEach(tree => {
+                    const plot = document.querySelector(`.farm-plot[data-index="${tree.plotIndex}"]`);
+                    if (plot && !plot.classList.contains('locked')) {
+                        const treeType = treeTypes[tree.type];
+                        const income = treeType.income * gameState.incomeMultiplier;
+                        createOxygenAnimation(plot, formatNumber(income));
+                    }
+                });
+            }, 1000); // 每秒执行一次
+        }
+
+        // 更新统计信息
+        function updateStats() {
+            // 统计每种树木的数量
+            const treeCounts = new Array(treeTypes.length).fill(0); // 根据树木类型数量创建数组
+            let totalIncomePerSecond = 0;
+            
+            gameState.trees.forEach(tree => {
+                treeCounts[tree.type]++;
+                totalIncomePerSecond += treeTypes[tree.type].income * gameState.incomeMultiplier;
+            });
+            
+            // 清空表格
+            statsTableBody.innerHTML = '';
+            
+            // 填充统计数据
+            treeTypes.forEach((treeType, index) => {
+                const count = treeCounts[index];
+                if (count === 0) return; // 不显示数量为0的树木
+                
+                const incomePerTree = treeType.income * gameState.incomeMultiplier;
+                const totalIncome = count * incomePerTree;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="tree-icon-cell">
+                        <i class="${treeType.icon} tree-icon-small ${treeType.colorClass}"></i>
+                        ${treeType.name}
+                    </td>
+                    <td>${count} 棵</td>
+                    <td>${formatNumber(incomePerTree)} 氧气/秒</td>
+                    <td>${formatNumber(totalIncome)} 氧气/秒</td>
+                `;
+                
+                statsTableBody.appendChild(row);
+            });
+            
+            // 更新总收益
+            totalIncomePerSecondElement.textContent = `${formatNumber(totalIncomePerSecond)} 氧气/秒`;
+        }
+
+        // 显示统计模态框
+        function showStatsModal() {
+            updateStats();
+            statsModal.classList.add('active');
+        }
+
+        // 隐藏统计模态框
+        function hideStatsModal() {
+            statsModal.classList.remove('active');
+        }
+
+        // 显示背包模态框
+        function showBackpackModal() {
+            backpackModal.classList.add('active');
+        }
+
+        // 隐藏背包模态框
+        function hideBackpackModal() {
+            backpackModal.classList.remove('active');
+        }
+
+        // 生成氧气泡泡 - 新机制，概率降低为10%
+        function spawnOxygenBubbleOnPlot(plotIndex) {
+            // 检查格子是否已解锁且有树
+            const plot = document.querySelector(`.farm-plot[data-index="${plotIndex}"]`);
+            if (!plot || plot.classList.contains('locked')) return;
+            
+            // 检查该格子是否有树
+            const tree = gameState.trees.find(t => t.plotIndex === plotIndex);
+            if (!tree) return;
+            
+            // 检查该格子是否已有6个泡泡
+            const currentBubbles = gameState.plotBubbles[plotIndex] || [];
+            if (currentBubbles.length >= 6) return;
+            
+            // 10%概率生成泡泡（从30%降低为10%）
+            if (Math.random() < 0.1) {
+                const treeType = treeTypes[tree.type];
+                const bubbleRange = treeType.bubbleRange;
+                
+                // 随机生成泡泡值
+                const bubbleValue = Math.floor(Math.random() * (bubbleRange.max - bubbleRange.min + 1)) + bubbleRange.min;
+                
+                // 创建泡泡对象
+                const bubble = {
+                    id: Date.now() + Math.random(),
+                    value: bubbleValue,
+                    plotIndex: plotIndex,
+                    createdAt: Date.now()
+                };
+                
+                // 添加到格子泡泡数组
+                if (!gameState.plotBubbles[plotIndex]) {
+                    gameState.plotBubbles[plotIndex] = [];
+                }
+                gameState.plotBubbles[plotIndex].push(bubble);
+                
+                // 渲染泡泡
+                renderBubblesOnPlot(plot, plotIndex);
+                
+                console.log(`在格子 ${plotIndex} 生成了泡泡，值: ${bubbleValue}`);
+            }
+        }
+
+        // 收集泡泡
+        function collectBubble(bubbleId, plotIndex) {
+            // 查找泡泡
+            const bubbles = gameState.plotBubbles[plotIndex] || [];
+            const bubbleIndex = bubbles.findIndex(b => b.id === bubbleId);
+            
+            if (bubbleIndex === -1) return;
+            
+            const bubble = bubbles[bubbleIndex];
+            
+            // 获取泡泡值
+            const bubbleValue = bubble.value;
+            
+            // 添加到氧气和统计
+            gameState.oxygen += bubbleValue;
+            gameStats.totalOxygenEarned += bubbleValue;
+            gameStats.bubblesCollected++;
+            updateOxygen();
+            
+            // 从数组中移除泡泡
+            bubbles.splice(bubbleIndex, 1);
+            gameState.plotBubbles[plotIndex] = bubbles;
+            
+            // 获取泡泡元素
+            const bubbleElement = document.querySelector(`.oxygen-bubble[data-bubble-id="${bubbleId}"]`);
+            if (bubbleElement) {
+                // 收集动画
+                bubbleElement.style.animation = 'bubbleCollect 0.5s ease-out forwards';
+                
+                // 显示收集动画
+                createOxygenAnimation(bubbleElement, bubbleValue);
+                
+                // 从DOM中移除泡泡
+                setTimeout(() => {
+                    if (bubbleElement && bubbleElement.parentNode) {
+                        bubbleElement.parentNode.removeChild(bubbleElement);
+                    }
+                }, 500);
+            }
+            
+            // 检查成就
+            checkAchievements();
+            
+            // 显示消息
+            showMessage(`收集了 ${bubbleValue} 氧气！`);
+            
+            // 保存游戏
+            saveGame();
+        }
+
+        // 启动泡泡生成器
+        function startBubbleSpawner() {
+            // 清除现有的定时器（如果有）
+            if (gameState.bubbleInterval) {
+                clearInterval(gameState.bubbleInterval);
+            }
+            
+            // 每10秒执行一次
+            gameState.bubbleInterval = setInterval(() => {
+                // 为每个已种植树木的格子尝试生成泡泡
+                gameState.trees.forEach(tree => {
+                    spawnOxygenBubbleOnPlot(tree.plotIndex);
+                });
+            }, 10 * 1000); // 10秒
+        }
+
+        // 游戏主循环
+        function gameLoop() {
+            calculateIncome();
+            
+            // 更新增益状态
+            calculateIncomeMultiplier();
+            updateBoostStatus();
+            
+            requestAnimationFrame(gameLoop);
+        }
+
+        // 开发测试功能
+        function addOxygen() {
+            gameState.oxygen += 10000; // 从100改为10000
+            gameStats.totalOxygenEarned += 10000;
+            updateOxygen();
+            createOxygenAnimation(addOxygenBtn, 10000);
+            
+            // 检查成就
+            checkAchievements();
+            
+            saveGame(); // 保存游戏
+            showMessage("增加了10000氧气！");
+        }
+
+        function quickLevelUp() {
+            if (gameState.level >= 100) {
+                showMessage("已达到最大等级100级！");
+                return;
+            }
+            
+            gameState.level++;
+            gameState.unlockedPlots = Math.min(gameState.unlockedPlots + 1, gameState.totalPlots);
+            updateLevel();
+            updateButtons();
+            initFarmGrid();
+            
+            // 检查成就
+            checkAchievements();
+            
+            // 如果达到100级，更新按钮状态
+            if (gameState.level >= 100) {
+                levelUpBtn.disabled = true;
+                levelUpBtn.innerHTML = '<i class="fas fa-arrow-up"></i> 已达上限';
+            }
+            
+            saveGame(); // 保存游戏
+            showMessage(`快速升级到${gameState.level}级！`);
+        }
+
+        function addSuperFertilizeTest() {
+            const added = addItemToBackpack('superFertilize', 1);
+            if (added) {
+                showMessage("获得超级肥料！");
+            } else {
+                showMessage("背包已满！");
+            }
+        }
+
+        function simulateOffline() {
+            // 模拟离线1小时
+            const oneHourAgo = Date.now() - (60 * 60 * 1000);
+            gameState.lastOfflineCheck = oneHourAgo;
+            calculateOfflineIncome();
+        }
+
+        function spawnBubbleTest() {
+            // 在随机已种植树木的格子上生成泡泡
+            if (gameState.trees.length > 0) {
+                const randomTree = gameState.trees[Math.floor(Math.random() * gameState.trees.length)];
+                spawnOxygenBubbleOnPlot(randomTree.plotIndex);
+                showMessage("手动生成了一个氧气泡泡！");
+            } else {
+                showMessage("请先种植树木才能生成泡泡！");
+            }
+        }
+
+        // 初始化登录界面
+        function initLogin() {
+            const saveIdInput = document.getElementById('saveId');
+            const newGameBtn = document.getElementById('newGameBtn');
+            const loadGameBtn = document.getElementById('loadGameBtn');
+            const deleteSaveBtn = document.getElementById('deleteSaveBtn');
+            
+            // 实时更新存档状态
+            saveIdInput.addEventListener('input', function() {
+                const saveId = this.value.trim();
+                if (saveId.length >= 6) {
+                    updateSaveStatus(saveId);
+                    
+                    // 启用/禁用按钮
+                    const saveExists = checkSaveExists(saveId);
+                    newGameBtn.disabled = saveExists;
+                    loadGameBtn.disabled = !saveExists;
+                    deleteSaveBtn.disabled = !saveExists;
+                } else {
+                    document.getElementById('saveStatus').textContent = '';
+                    newGameBtn.disabled = true;
+                    loadGameBtn.disabled = true;
+                    deleteSaveBtn.disabled = true;
+                }
+            });
+            
+            // 新游戏按钮
+            newGameBtn.addEventListener('click', function() {
+                const saveId = saveIdInput.value.trim();
+                
+                if (saveId.length < 6) {
+                    showMessage("存档ID必须为6位以上数字！");
+                    return;
+                }
+                
+                if (checkSaveExists(saveId)) {
+                    showMessage("该存档ID已被使用，请选择其他ID！");
+                    return;
+                }
+                
+                currentSaveId = saveId;
+                
+                // 重置游戏状态
+                Object.assign(gameState, {
+                    oxygen: 100.00,
+                    level: 1,
+                    unlockedPlots: 4,
+                    totalPlots: 16,
+                    waterEndTime: 0,
+                    fertilizeEndTime: 0,
+                    superFertilizeEndTime: 0,
+                    waterUsed: false,
+                    fertilizeUsed: false,
+                    trees: [],
+                    incomeMultiplier: 1.00,
+                    lastUpdate: Date.now(),
+                    backpack: {
+                        slots: 16,
+                        unlockedSlots: 2,
+                        items: []
+                    },
+                    achievements: [], // 清空成就
+                    lastOfflineCheck: Date.now(),
+                    plotBubbles: {} // 重置泡泡
+                });
+                
+                // 重置游戏统计
+                gameStats = {
+                    totalOxygenEarned: 0,
+                    treesPlanted: 0,
+                    bubblesCollected: 0,
+                    achievementsUnlocked: 0,
+                    waterCount: 0,
+                    fertilizeCount: 0,
+                    superFertilizeCount: 0,
+                    uraniumCount: 0
+                };
+                
+                showGame();
+                initGame(); // 初始化游戏界面
+                saveGame(); // 保存新游戏
+                showMessage("新游戏已创建！");
+            });
+            
+            // 登录按钮
+            loadGameBtn.addEventListener('click', function() {
+                const saveId = saveIdInput.value.trim();
+                
+                if (saveId.length < 6) {
+                    showMessage("存档ID必须为6位以上数字！");
+                    return;
+                }
+                
+                if (!checkSaveExists(saveId)) {
+                    showMessage("该存档不存在！");
+                    return;
+                }
+                
+                const loaded = loadGame(saveId);
+                if (loaded) {
+                    showGame();
+                    initGame(); // 初始化游戏界面
+                    showMessage("存档加载成功！");
+                } else {
+                    showMessage("存档加载失败！");
+                }
+            });
+            
+            // 删除存档按钮
+            deleteSaveBtn.addEventListener('click', function() {
+                const saveId = saveIdInput.value.trim();
+                
+                if (saveId.length < 6) {
+                    showMessage("存档ID必须为6位以上数字！");
+                    return;
+                }
+                
+                if (!checkSaveExists(saveId)) {
+                    showMessage("该存档不存在！");
+                    return;
+                }
+                
+                const deleted = deleteSave(saveId);
+                if (deleted) {
+                    updateSaveStatus(saveId);
+                    showMessage("存档删除成功！");
+                } else {
+                    showMessage("存档删除失败！");
+                }
+            });
+        }
+
+        // 初始化游戏
+        function initGame() {
+            initFarmGrid();
+            initBackpack();
+            initAchievements(); // 初始化成就系统
+            updateOxygen();
+            updateLevel();
+            updateTreesCount();
+            updateBoostStatus();
+            updateButtons();
+            updateBackpackBadge();
+            
+            // 事件监听器
+            waterBtn.addEventListener('click', activateWater);
+            fertilizeBtn.addEventListener('click', activateFertilize);
+            levelUpBtn.addEventListener('click', levelUp);
+            statsBtn.addEventListener('click', showStatsModal);
+            backpackBtn.addEventListener('click', showBackpackModal);
+            saveBtn.addEventListener('click', saveGame);
+            collectAllBtn.addEventListener('click', collectAllBubbles);
+            addOxygenBtn.addEventListener('click', addOxygen);
+            quickLevelBtn.addEventListener('click', quickLevelUp);
+            addSuperFertilizeBtn.addEventListener('click', addSuperFertilizeTest);
+            simulateOfflineBtn.addEventListener('click', simulateOffline);
+            spawnBubbleBtn.addEventListener('click', spawnBubbleTest);
+            closeStatsBtn.addEventListener('click', hideStatsModal);
+            closeBackpackBtn.addEventListener('click', hideBackpackModal);
+            unlockSlotBtn.addEventListener('click', unlockBackpackSlot);
+            organizeBtn.addEventListener('click', organizeBackpack);
+            
+            // 氧气显示点击事件
+            oxygenDisplay.addEventListener('click', handleOxygenClick);
+            
+            // 成就菜单事件
+            levelContainer.addEventListener('click', toggleAchievementsMenu);
+            
+            // 开发者代码提交事件
+            submitDevCode.addEventListener('click', handleDevCodeSubmit);
+            devCode.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleDevCodeSubmit();
+                }
+            });
+            
+            // 点击模态框外部关闭
+            statsModal.addEventListener('click', (e) => {
+                if (e.target === statsModal) {
+                    hideStatsModal();
+                }
+            });
+            
+            backpackModal.addEventListener('click', (e) => {
+                if (e.target === backpackModal) {
+                    hideBackpackModal();
+                }
+            });
+            
+            // 点击开发者代码输入框外部关闭
+            devCodeInput.addEventListener('click', (e) => {
+                if (e.target === devCodeInput) {
+                    devCodeInput.classList.remove('show');
+                }
+            });
+            
+            // 启动游戏循环
+            gameLoop();
+            
+            // 启动氧气动画定时器
+            startOxygenAnimations();
+            
+            // 启动超级肥料定时器
+            startSuperFertilizeTimer();
+            
+            // 启动泡泡生成器
+            startBubbleSpawner();
+            
+            // 页面关闭前保存游戏
+            window.addEventListener('beforeunload', () => {
+                saveGame();
+            });
+        }
+
+        // 页面加载完成后初始化登录界面
+        document.addEventListener('DOMContentLoaded', initLogin);
+    </script>
+</body>
+</html>
